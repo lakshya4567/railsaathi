@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import { searchStations, searchTrainsBetweenStations } from '../services/api'
 import { SwapIcon, ArrowRightIcon } from './Icons'
+import { makeT } from '../utils/i18n'
 
-function StationPicker({ label, value, selected, onChange, onSelect, placeholder }) {
+function StationPicker({ label, value, selected, onChange, onSelect, placeholder, lang = 'en' }) {
+  const t = makeT(lang)
   const [suggestions, setSuggestions] = useState([])
   const [loading, setLoading] = useState(false)
 
@@ -41,7 +43,7 @@ function StationPicker({ label, value, selected, onChange, onSelect, placeholder
         className="w-full rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-obsidian)] px-4 py-3.5 text-sm text-[var(--c-text-main)] outline-none focus:border-amber-500"
       />
       {selected && (
-        <div className="mt-1 text-xs text-emerald-500 font-semibold">Selected: {selected.name} · {selected.code}</div>
+        <div className="mt-1 text-xs text-emerald-500 font-semibold">{t('route.select')} {selected.name} · {selected.code}</div>
       )}
       {!selected && suggestions.length > 0 && (
         <div className="absolute z-30 top-full left-0 right-0 mt-2 max-h-60 overflow-y-auto rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] shadow-2xl">
@@ -58,12 +60,13 @@ function StationPicker({ label, value, selected, onChange, onSelect, placeholder
           ))}
         </div>
       )}
-      {!selected && loading && <p className="mt-1 text-xs text-[var(--c-text-dim)]">Finding stations…</p>}
+      {!selected && loading && <p className="mt-1 text-xs text-[var(--c-text-dim)]">{t('route.finding')}</p>}
     </div>
   )
 }
 
-export default function TrainRouteSearch() {
+export default function TrainRouteSearch({ lang = 'en' }) {
+  const t = makeT(lang)
   const [fromText, setFromText] = useState('')
   const [toText, setToText] = useState('')
   const [fromStation, setFromStation] = useState(null)
@@ -92,7 +95,7 @@ export default function TrainRouteSearch() {
       try {
         const [from, to] = await Promise.all([resolveStation(action.from), resolveStation(action.to)])
         if (!from || !to) {
-          setError('Journey AI could not match one or both station names. Please choose them from the station suggestions.')
+          setError(t('route.noMatch'))
           return
         }
         setFromStation(from)
@@ -100,7 +103,7 @@ export default function TrainRouteSearch() {
         setFromText(`${from.name} (${from.code})`)
         setToText(`${to.name} (${to.code})`)
       } catch {
-        setError('Could not look up the requested stations. Please try again.')
+        setError(t('route.lookupFail'))
       }
     }
     window.addEventListener('railsaathi:assistant-action', handleAssistantAction)
@@ -110,11 +113,11 @@ export default function TrainRouteSearch() {
   const handleSearch = async (event) => {
     event.preventDefault()
     if (!fromStation || !toStation) {
-      setError('Select both stations from the suggestions before searching.')
+      setError(t('route.choose'))
       return
     }
     if (fromStation.code === toStation.code) {
-      setError('Choose two different stations.')
+      setError(t('route.same'))
       return
     }
     setLoading(true)
@@ -126,7 +129,7 @@ export default function TrainRouteSearch() {
       setResults(data.results || [])
       setTotal(data.total || 0)
     } catch (err) {
-      setError(err.message || 'Could not search this route. Please try again.')
+      setError(err.message || t('route.error'))
     } finally {
       setLoading(false)
     }
