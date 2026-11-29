@@ -14,6 +14,7 @@ import StationDetailModal from './components/StationDetailModal'
 import { TrainIcon } from './components/Icons'
 import { getInitialLang, saveLang } from './utils/i18n'
 import { AccountProvider } from './context/AccountContext'
+import { makeT } from './utils/i18n'
 
 // Dark is the default appearance. A passenger's saved choice (via the theme button) still wins.
 const DEFAULT_THEME = 'dark'
@@ -41,6 +42,7 @@ function AppContent() {
   }, [theme])
 
   const setLang = (l) => { setLangState(l); saveLang(l); document.documentElement.setAttribute('lang', l) }
+  const t = makeT(lang)
 
   // Send a typed question (e.g. from the Home search) to the Journey AI tab.
   const handleAskAI = (text) => { setAssistantQuestion(text); setActiveTab('assistant') }
@@ -65,7 +67,7 @@ function AppContent() {
 
       <main className="app-main flex-1 w-full mx-auto">
         {activeTab === 'home' && (
-          <Home
+          <Home lang={lang}
             setActiveTab={setActiveTab}
             onSelectTrain={(num) => setSelectedTrainNumber(num)}
             onSelectStation={(code) => setSelectedStationCode(code)}
@@ -131,9 +133,9 @@ function AppContent() {
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center space-x-2">
             <TrainIcon className="text-base" />
-            <span className="font-bold text-slate-300">RailSaathi · Your railway companion</span>
+            <span className="font-bold text-slate-300">RailSaathi · {t('app.tagline')}</span>
           </div>
-          <p>© 2026 RailSaathi. Designed for journeys across India.</p>
+          <p>{t('app.footer')}</p>
         </div>
       </footer>
     </div>
