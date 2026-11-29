@@ -14,6 +14,12 @@ export function saveLang(lang) { try { localStorage.setItem(KEY, lang) } catch {
 
 const D = {
   en: {
+    'widget.intro': "Ask railway questions in your own words. I can look up RailSaathi's train and station database, plan scheduled journeys, compare trains, show routes and navigate the website.",
+    'widget.activity': "Journey AI activity",
+    'widget.cursor': "AI cursor",
+    'widget.close': "Close Journey AI",
+    'widget.aria': "Journey AI Everywhere",
+    'widget.subtitle': "Railway database · Website controls",
     'modal.loadingTrain': "Loading train details...",
     'modal.trainMissing': "Train not found",
     'modal.loadingStation': "Loading station details...",
@@ -228,6 +234,12 @@ const D = {
     'sv.chart': 'Chart', 'sv.boardingAt': 'Boarding', 'sv.destination': 'Destination', 'sv.delay': 'Simulated delay', 'sv.minutes': 'min',
   },
   hi: {
+    'widget.intro': "अपने शब्दों में रेलवे से जुड़े सवाल पूछें। मैं रेलसाथी के ट्रेन और स्टेशन डेटाबेस में खोज सकता हूँ, समय-सारिणी के अनुसार यात्रा बना सकता हूँ, ट्रेनों की तुलना कर सकता हूँ, रूट दिखा सकता हूँ और वेबसाइट पर नेविगेट कर सकता हूँ।",
+    'widget.activity': "यात्रा एआई की गतिविधि",
+    'widget.cursor': "एआई कर्सर",
+    'widget.close': "यात्रा एआई बंद करें",
+    'widget.aria': "हर जगह यात्रा एआई",
+    'widget.subtitle': "रेलवे डेटाबेस · वेबसाइट नियंत्रण",
     'modal.loadingTrain': "ट्रेन की जानकारी लोड हो रही है...",
     'modal.trainMissing': "ट्रेन नहीं मिली",
     'modal.loadingStation': "स्टेशन की जानकारी लोड हो रही है...",
