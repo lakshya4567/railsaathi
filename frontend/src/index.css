@@ -580,3 +580,35 @@ main .network-map-note svg {
   .settings-profile { flex-wrap:wrap; }
   .settings-secondary-button { margin-left:68px; }
 }
+
+
+/* Readability pass: increase small Settings text without changing the layout. */
+.settings-eyebrow { font-size:12px; }
+.settings-heading p,.settings-content-heading p { font-size:15px;line-height:1.55; }
+.settings-nav button span { font-size:15px; }
+.settings-nav button small { font-size:12px;line-height:1.45; }
+.settings-content-heading h2 { font-size:30px; }
+.settings-profile strong,.settings-empty-account strong,.settings-option strong,.settings-stack>div>strong { font-size:15px; }
+.settings-profile small { font-size:13px; }
+.settings-status { font-size:12px; }
+.settings-secondary-button,.settings-primary-button,.settings-danger-button { font-size:13px; }
+.settings-empty-account p,.settings-coming-soon p { font-size:14px;line-height:1.65; }
+.settings-note,.settings-help { font-size:13px;line-height:1.7; }
+.settings-error,.settings-notice { font-size:13px; }
+.settings-option small { font-size:13px;line-height:1.5; }
+.settings-choice-row button { font-size:14px; }
+.settings-home-station strong { font-size:14px; }
+.settings-home-station button { font-size:13px; }
+.settings-search-wrap input { font-size:14px; }
+.settings-search-wrap small { font-size:12px; }
+.settings-station-results button { font-size:14px; }
+.settings-toggle-row strong { font-size:14px; }
+.settings-toggle-row small { font-size:13px;line-height:1.6; }
+.settings-about-brand strong { font-size:17px; }
+.settings-about-brand small { font-size:13px; }
+.settings-about-row { font-size:14px; }
+@media(max-width:760px) {
+  .settings-nav button span { font-size:14px; }
+  .settings-nav button small { font-size:12px; }
+  .settings-content-heading h2 { font-size:27px; }
+}
