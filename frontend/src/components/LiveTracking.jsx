@@ -1,9 +1,11 @@
 import React, { useRef } from 'react'
 import { MaximizeIcon, ExternalLinkIcon } from './Icons'
+import { makeT } from '../utils/i18n'
 
 const TRACKING_URL = 'https://railradar.in/railradar'
 
-export default function LiveTracking() {
+export default function LiveTracking({ lang = 'en' }) {
+  const t = makeT(lang)
   const frameRef = useRef(null)
 
   const handleFullscreen = () => {
@@ -16,12 +18,12 @@ export default function LiveTracking() {
     <section className="live-tracking-page">
       <div className="live-tracking-heading">
         <div>
-          <div className="live-tracking-eyebrow"><span /> EXTERNAL TRACKING PREVIEW</div>
-          <h1>Live Train Tracking</h1>
-          <p>Explore train movements and railway routes across India.</p>
+          <div className="live-tracking-eyebrow"><span /> {t('live.eyebrow')}</div>
+          <h1>{t('live.title')}</h1>
+          <p>{t('live.desc')}</p>
         </div>
         <a className="live-tracking-open" href={TRACKING_URL} target="_blank" rel="noreferrer">
-          Open source <ExternalLinkIcon className="ml-1" />
+          {t('live.open')} <ExternalLinkIcon className="ml-1" />
         </a>
       </div>
 
@@ -29,10 +31,10 @@ export default function LiveTracking() {
         <div className="live-tracking-frame-topbar">
           <div className="live-tracking-provider">
             <span className="live-tracking-provider-mark">R</span>
-            <span><strong>RailSaathi Live Tracking</strong><small>Live map by RailRadar</small></span>
+            <span><strong>RailSaathi Live Tracking</strong><small>{t('live.provider')}</small></span>
           </div>
           <button className="live-tracking-fullscreen" type="button" onClick={handleFullscreen}>
-            <MaximizeIcon /> Full screen
+            <MaximizeIcon /> {t('live.fullscreen')}
           </button>
         </div>
         <div className="live-tracking-frame-wrap">
@@ -47,14 +49,13 @@ export default function LiveTracking() {
           />
         </div>
         <div className="live-tracking-frame-footer">
-          <span>Tracking content is provided by RailRadar.</span>
-          <a href={TRACKING_URL} target="_blank" rel="noreferrer">Visit RailRadar <ExternalLinkIcon className="ml-1" /></a>
+          <span>{t('live.sourceNote')}</span>
+          <a href={TRACKING_URL} target="_blank" rel="noreferrer">{t('live.visit')} <ExternalLinkIcon className="ml-1" /></a>
         </div>
       </div>
 
       <p className="live-tracking-notice">
-        Tracking content is provided by RailRadar. Use the full-screen button to expand the map
-        while keeping the RailSaathi page URL. Provider identity and attribution are retained.
+        {t('live.notice')}
       </p>
     </section>
   )
