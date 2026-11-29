@@ -75,10 +75,10 @@ function AppContent() {
           />
         )}
         {activeTab === 'trains' && (
-          <Trains onSelectTrain={(num) => setSelectedTrainNumber(num)} />
+          <Trains lang={lang} onSelectTrain={(num) => setSelectedTrainNumber(num)} />
         )}
         {activeTab === 'stations' && (
-          <Stations onSelectStation={(code) => setSelectedStationCode(code)} />
+          <Stations lang={lang} onSelectStation={(code) => setSelectedStationCode(code)} />
         )}
         {activeTab === 'map' && (
           <NationalMap initialTrainNumber={mapInitialTrain} />
@@ -97,7 +97,7 @@ function AppContent() {
         {activeTab === 'services' && (
           <Services lang={lang} initial={servicesInitial} onAskAI={handleAskAI} />
         )}
-        {activeTab === 'live-tracking' && <LiveTracking />}
+        {activeTab === 'live-tracking' && <LiveTracking lang={lang} />}
         {activeTab === 'settings' && <Settings theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />}
       </main>
 
