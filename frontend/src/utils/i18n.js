@@ -14,6 +14,15 @@ export function saveLang(lang) { try { localStorage.setItem(KEY, lang) } catch {
 
 const D = {
   en: {
+    'nav.brandTag': "INDIA, CONNECTED BY RAIL",
+    'nav.network': "NETWORK DIRECTORY",
+    'nav.accountSettings': "Journey AI settings",
+    'nav.signOut': "Sign out",
+    'nav.menu': "RAILSAATHI MENU",
+    'nav.allFeatures': "All Features",
+    'nav.explore': "EXPLORE",
+    'nav.railwayServices': "RAILWAY SERVICES",
+    'nav.sidebarFooter': "Your railway companion, across India.",
     'route.description': "Search trains that stop at both stations in the correct journey order.",
     'route.fromPlaceholder': "Search starting station name or code",
     'route.toPlaceholder': "Search destination station name or code",
@@ -266,6 +275,15 @@ const D = {
     'sv.chart': 'Chart', 'sv.boardingAt': 'Boarding', 'sv.destination': 'Destination', 'sv.delay': 'Simulated delay', 'sv.minutes': 'min',
   },
   hi: {
+    'nav.brandTag': "भारत, रेल से जुड़ा",
+    'nav.network': "रेल नेटवर्क निर्देशिका",
+    'nav.accountSettings': "यात्रा एआई सेटिंग्स",
+    'nav.signOut': "साइन आउट",
+    'nav.menu': "रेलसाथी मेन्यू",
+    'nav.allFeatures': "सभी सुविधाएँ",
+    'nav.explore': "खोजें",
+    'nav.railwayServices': "रेलवे सेवाएँ",
+    'nav.sidebarFooter': "भारत भर की यात्राओं का आपका साथी।",
     'route.description': "ऐसी ट्रेनें खोजें जो यात्रा के सही क्रम में दोनों स्टेशनों पर रुकती हैं।",
     'route.fromPlaceholder': "शुरुआती स्टेशन का नाम या कोड खोजें",
     'route.toPlaceholder': "गंतव्य स्टेशन का नाम या कोड खोजें",
