@@ -205,7 +205,7 @@ function StationCard({ t, block, onSelectStation }) {
             </button>
           ) : null}
         </div>
-        {showMap && overlay ? <NationalMap overlay={overlay} /> : null}
+        {showMap && overlay ? <NationalMap overlay={overlay} lang={lang} /> : null}
       </div>
       {alts.length > 0 && <Note>{alts.map((a) => `${a.name} (${a.code})`).join(', ')}</Note>}
     </div>
@@ -300,7 +300,7 @@ function MapRoute({ t, block, isLatest }) {
       </Header>
       {open ? (
         <div className="p-3">
-          <NationalMap initialTrainNumber={block.trainNumber} embedded />
+          <NationalMap initialTrainNumber={block.trainNumber} embedded lang={lang} />
         </div>
       ) : null}
       <Note>{t('b.mapped', { m: block.mappedStops, n: block.totalStops })}</Note>
