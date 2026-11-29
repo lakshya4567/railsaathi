@@ -214,26 +214,26 @@ export default function JourneyAIWidget({
   return (
     <div className="fixed bottom-5 right-5 z-[1000]">
       {open && (
-        <section className="mb-3 flex max-h-[min(78vh,760px)] w-[min(94vw,440px)] flex-col overflow-hidden rounded-2xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] shadow-2xl" aria-label="Journey AI Everywhere">
+        <section className="mb-3 flex max-h-[min(78vh,760px)] w-[min(94vw,440px)] flex-col overflow-hidden rounded-2xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] shadow-2xl" aria-label={t('widget.aria')}>
           <header className="flex shrink-0 items-center justify-between border-b border-[var(--c-slate-border)] px-4 py-3">
             <div>
-              <div className="font-black text-[var(--c-text-main)]">Journey AI</div>
+              <div className="font-black text-[var(--c-text-main)]">{t('nav.assistant')}</div>
               <div className="text-[11px] text-[var(--c-text-muted)]">Railway database · Website controls · {activeTab.replace('-', ' ')}</div>
             </div>
             <div className="flex items-center gap-2">
               <button type="button" onClick={toggleCursor} aria-pressed={cursorEnabled} title={cursorEnabled ? 'Turn off visual AI cursor' : 'Turn on visual AI cursor'} className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs transition ${cursorEnabled ? 'border-emerald-500/50 bg-emerald-500/10 text-[var(--c-emerald)]' : 'border-[var(--c-slate-border)] text-[var(--c-text-muted)] hover:bg-[var(--c-slate-surface)]'}`}>
                 <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 3.5 18.5 14l-6.1.8-3.2 5.7L5 3.5Z" strokeLinejoin="round"/><path d="m13 15 3.2 5" strokeLinecap="round"/></svg>
-                <span>AI cursor</span>
+                <span>{t('widget.cursor')}</span>
                 <span className={`relative h-4 w-7 rounded-full transition ${cursorEnabled ? 'bg-emerald-600' : 'bg-slate-500'}`}><span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white transition-all ${cursorEnabled ? 'left-3.5' : 'left-0.5'}`} /></span>
               </button>
-              <button type="button" onClick={() => { setOpen(false); setCursorVisible(false) }} className="rounded-lg px-2 py-1 text-[var(--c-text-muted)] hover:bg-[var(--c-slate-surface)]" aria-label="Close Journey AI">✕</button>
+              <button type="button" onClick={() => { setOpen(false); setCursorVisible(false) }} className="rounded-lg px-2 py-1 text-[var(--c-text-muted)] hover:bg-[var(--c-slate-surface)]" aria-label={t('widget.close')}>✕</button>
             </div>
           </header>
 
           <div ref={scrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3" aria-live="polite">
             {messages.length === 0 && (
               <div className="space-y-3 p-1">
-                <p className="text-sm text-[var(--c-text-muted)]">Ask railway questions in your own words. I can look up RailSaathi's train and station database, plan scheduled journeys, compare trains, show routes and navigate the website.</p>
+                <p className="text-sm text-[var(--c-text-muted)]">{t('widget.intro')}</p>
                 <div className="flex flex-wrap gap-2">
                   {['Find trains from Raipur to Delhi', 'Tell me about train 12860', 'Show the route of train 12860 on the map', 'Open Network Map'].map((suggestion) => (
                     <button key={suggestion} type="button" disabled={busy} onClick={() => ask(suggestion)} className="rounded-full border border-[var(--c-slate-border)] px-3 py-1.5 text-left text-xs text-[var(--c-text-main)] hover:border-amber-500/60 disabled:opacity-50">{suggestion}</button>
