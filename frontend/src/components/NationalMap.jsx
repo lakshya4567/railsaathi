@@ -228,11 +228,11 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
                       <div className="text-[var(--c-text-main)] font-semibold">
                         <span className="inline-flex items-center gap-1.5">
                           <Dot className={isSource ? 'bg-emerald-500' : isDest ? 'bg-red-500' : 'bg-slate-400'} />
-                          {isSource ? '{t('map.origin')}' : isDest ? '{t('map.destination')}' : '{t('map.intermediate')}'}
+                          {isSource ? t('map.origin') : isDest ? t('map.destination') : t('map.intermediate')}
                         </span>
                       </div>
-                      <div className="text-[var(--c-text-muted)]">{t('map.arrival')} <span className="font-mono text-[var(--c-text-main)]">{stop.arrivalTime || '{t('map.starts')}'}</span></div>
-                      <div className="text-[var(--c-text-muted)]">{t('map.departure')} <span className="font-mono text-[var(--c-text-main)]">{stop.departureTime || '{t('map.ends')}'}</span></div>
+                      <div className="text-[var(--c-text-muted)]">{t('map.arrival')} <span className="font-mono text-[var(--c-text-main)]">{stop.arrivalTime || t('map.starts')}</span></div>
+                      <div className="text-[var(--c-text-muted)]">{t('map.departure')} <span className="font-mono text-[var(--c-text-main)]">{stop.departureTime || t('map.ends')}</span></div>
                       <div className="text-[var(--c-text-muted)]">{t('map.day')} <span className="text-[var(--c-text-main)] font-mono">{stop.journeyDay}</span></div>
                     </div>
                   </Popup>
