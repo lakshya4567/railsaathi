@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { getStationDetail, getStationTrains } from '../services/api'
 import { CloseIcon, ArrowRightIcon } from './Icons'
+import { makeT } from '../utils/i18n'
 
-export default function StationDetailModal({ stationCode, onClose, onSelectTrain }) {
+export default function StationDetailModal({ stationCode, onClose, onSelectTrain, lang = 'en' }) {
+  const t = makeT(lang)
   const [station, setStation] = useState(null)
   const [trains, setTrains] = useState([])
   const [totalTrains, setTotalTrains] = useState(0)
@@ -20,7 +22,7 @@ export default function StationDetailModal({ stationCode, onClose, onSelectTrain
         setTrains(trData.results)
         setTotalTrains(trData.total)
       } catch (err) {
-        setError('Failed to load station details.')
+        setError(t('modal.loadingStation'))
       } finally {
         setLoading(false)
       }
@@ -32,7 +34,7 @@ export default function StationDetailModal({ stationCode, onClose, onSelectTrain
     return (
       <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[400] flex items-center justify-center p-4">
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] p-8 rounded-3xl text-center shadow-2xl">
-          <p className="text-[var(--c-text-muted)] font-mono font-semibold">Loading station telemetry...</p>
+          <p className="text-[var(--c-text-muted)] font-mono font-semibold">{t('modal.loadingStation')}</p>
         </div>
       </div>
     )
@@ -42,7 +44,7 @@ export default function StationDetailModal({ stationCode, onClose, onSelectTrain
     return (
       <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[400] flex items-center justify-center p-4">
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] p-8 rounded-3xl text-center space-y-4 max-w-md w-full shadow-2xl">
-          <p className="text-red-400 font-bold">{error || 'Station not found'}</p>
+          <p className="text-red-400 font-bold">{error || t('modal.stationMissing')}</p>
           <button onClick={onClose} className="px-6 py-2.5 rounded-xl bg-[var(--c-slate-surface)] border border-[var(--c-slate-border)] text-xs font-bold w-full">
             Close
           </button>
@@ -62,12 +64,12 @@ export default function StationDetailModal({ stationCode, onClose, onSelectTrain
                 {station.code}
               </span>
               <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[var(--c-slate-surface)] text-[var(--c-text-main)] border border-[var(--c-slate-border)]">
-                {station.zone || 'Zone N/A'}
+                {station.zone || '{t('modal.zoneNA')}'}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--c-text-main)]">{station.name}</h2>
             <p className="text-sm text-[var(--c-text-muted)] font-medium">
-              State: <span className="text-amber-500 font-bold">{station.state || 'N/A'}</span> • {station.address || station.name}
+              {t('modal.state')} <span className="text-amber-500 font-bold">{station.state || 'N/A'}</span> • {station.address || station.name}
             </p>
           </div>
           <button
@@ -83,13 +85,13 @@ export default function StationDetailModal({ stationCode, onClose, onSelectTrain
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <h3 className="text-lg font-bold text-[var(--c-text-main)]">Trains Stopping at {station.name}</h3>
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">{totalTrains} trains recorded</span>
+              <h3 className="text-lg font-bold text-[var(--c-text-main)]">{t('modal.trainsAt', { name: station.name })}</h3>
+              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">{totalTrains} {t('modal.trainsRecorded')}</span>
             </div>
 
             {trains.length === 0 ? (
               <p className="text-[var(--c-text-muted)] text-sm italic p-6 bg-[var(--c-obsidian)] rounded-2xl border border-[var(--c-slate-border)]">
-                No trains recorded stopping at this station.
+                {t('modal.noneAtStation')}
               </p>
             ) : (
               <div className="space-y-2.5 max-h-[450px] overflow-y-auto pr-2">
