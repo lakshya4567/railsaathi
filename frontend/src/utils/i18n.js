@@ -14,6 +14,11 @@ export function saveLang(lang) { try { localStorage.setItem(KEY, lang) } catch {
 
 const D = {
   en: {
+    'route.description': "Search trains that stop at both stations in the correct journey order.",
+    'route.fromPlaceholder': "Search starting station name or code",
+    'route.toPlaceholder': "Search destination station name or code",
+    'map.searchHint': "Search any train to render its complete ordered route geometry across OpenStreetMap.",
+    'map.telemetryNote': "Telemetry Note: Polylines connect scheduled sequence stops linearly and do not represent physical railway track curves.",
     'trains.none': "No trains found matching query.",
     'trains.number': "Train No.",
     'trains.name': "Train Name",
@@ -261,6 +266,11 @@ const D = {
     'sv.chart': 'Chart', 'sv.boardingAt': 'Boarding', 'sv.destination': 'Destination', 'sv.delay': 'Simulated delay', 'sv.minutes': 'min',
   },
   hi: {
+    'route.description': "ऐसी ट्रेनें खोजें जो यात्रा के सही क्रम में दोनों स्टेशनों पर रुकती हैं।",
+    'route.fromPlaceholder': "शुरुआती स्टेशन का नाम या कोड खोजें",
+    'route.toPlaceholder': "गंतव्य स्टेशन का नाम या कोड खोजें",
+    'map.searchHint': "OpenStreetMap पर ट्रेन का पूरा क्रमबद्ध रूट देखने के लिए ट्रेन खोजें।",
+    'map.telemetryNote': "जानकारी: रेखाएँ समय-सारिणी के क्रम में स्टेशनों को जोड़ती हैं; वे वास्तविक रेल पटरियों के घुमाव नहीं दिखातीं।",
     'trains.none': "खोज से कोई ट्रेन नहीं मिली।",
     'trains.number': "ट्रेन नंबर",
     'trains.name': "ट्रेन का नाम",
