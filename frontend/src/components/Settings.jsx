@@ -82,7 +82,7 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
       </div>
 
       <div className="settings-layout">
-        <aside className="settings-nav" aria-label="Settings categories">
+        <aside className="settings-nav" aria-label={t('settings.categoriesAria')}>
           {sections.map((item) => (
             <button key={item.id} type="button" className={section === item.id ? 'active' : ''} onClick={() => { setSection(item.id); setNotice('') }}>
               <span>{item.label}</span><small>{item.description}</small>
@@ -91,7 +91,7 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
         </aside>
 
         <div className="settings-content">
-          <div className="settings-content-heading"><div><span className="settings-eyebrow">SETTINGS</span><h2>{active.label}</h2><p>{active.description}</p></div></div>
+          <div className="settings-content-heading"><div><span className="settings-eyebrow">{t('settings.panelEyebrow')}</span><h2>{active.label}</h2><p>{active.description}</p></div></div>
 
           {section === 'account' && (
             <div className="settings-card">
@@ -132,7 +132,7 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
           )}
 
           {section === 'notifications' && (
-            <div className="settings-card settings-coming-soon"><div className="settings-option-icon"><InfoIcon /></div><strong>{t('settings.notificationsSoon')}</strong><p>Journey reminders and railway update alerts are not enabled yet. {t('settings.notificationsDescLong')}</p></div>
+            <div className="settings-card settings-coming-soon"><div className="settings-option-icon"><InfoIcon /></div><strong>{t('settings.notificationsSoon')}</strong><p>{t('settings.remindersText')} {t('settings.notificationsDescLong')}</p></div>
           )}
 
           {section === 'journey-ai' && (
