@@ -29,12 +29,7 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
   const [stationLoading, setStationLoading] = useState(false)
   const [notice, setNotice] = useState('')
   const [syncError, setSyncError] = useState('')
-  const browserLanguages = [
-    ['as', 'অসমীয়া'], ['bn', 'বাংলা'], ['brx', 'बड़ो'], ['doi', 'डोगरी'], ['gu', 'ગુજરાતી'],
-    ['kn', 'ಕನ್ನಡ'], ['ks', 'कॉशुर / كٲشُر'], ['gom', 'कोंकणी'], ['mai', 'मैथिली'], ['ml', 'മലയാളം'],
-    ['mni', 'মৈতৈলোন্'], ['mr', 'मराठी'], ['ne', 'नेपाली'], ['or', 'ଓଡ଼ିଆ'], ['pa', 'ਪੰਜਾਬੀ'],
-    ['sa', 'संस्कृतम्'], ['sat', 'ᱥᱟᱱᱛᱟᱲᱤ'], ['sd', 'سنڌي'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['ur', 'اردو'],
-  ]
+
 
   useEffect(() => { savePrefs(prefs) }, [prefs])
   useEffect(() => { try { localStorage.setItem('railsaathi_theme', theme) } catch {} }, [theme])
