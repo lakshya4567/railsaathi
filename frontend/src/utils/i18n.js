@@ -14,6 +14,9 @@ export function saveLang(lang) { try { localStorage.setItem(KEY, lang) } catch {
 
 const D = {
   en: {
+    'settings.panelEyebrow': 'SETTINGS',
+    'settings.remindersText': 'Journey reminders and railway update alerts are not enabled yet.',
+    'settings.categoriesAria': 'Settings categories',
     'map.eyebrow': "GEOSPATIAL TELEMETRY GRID",
     'map.title': "National Route Map",
     'map.note': "Telemetry Note: Train routes and stop locations are based on stored timetable data.",
@@ -183,6 +186,9 @@ const D = {
     'sv.chart': 'Chart', 'sv.boardingAt': 'Boarding', 'sv.destination': 'Destination', 'sv.delay': 'Simulated delay', 'sv.minutes': 'min',
   },
   hi: {
+    'settings.panelEyebrow': 'सेटिंग्स',
+    'settings.remindersText': 'यात्रा रिमाइंडर और रेलवे अपडेट अलर्ट अभी उपलब्ध नहीं हैं।',
+    'settings.categoriesAria': 'सेटिंग्स की श्रेणियाँ',
     'map.eyebrow': "भौगोलिक रेल नेटवर्क",
     'map.title': "राष्ट्रीय रेल रूट नक्शा",
     'map.note': "जानकारी: ट्रेन रूट और ठहराव के स्थान सेव समय-सारिणी डेटा पर आधारित हैं।",
