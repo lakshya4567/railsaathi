@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { getAccountProfile } from '../services/api'
 
 const AccountContext = createContext(null)
@@ -13,6 +13,9 @@ export function AccountProvider({ children }) {
   const [account, setAccount] = useState(readCachedAccount)
   const [googleCredential, setGoogleCredential] = useState(null)
   const [accountError, setAccountError] = useState('')
+  const [signInOpen, setSignInOpen] = useState(false)
+  const [gisReady, setGisReady] = useState(false)
+  const googleButtonRef = useRef(null)
 
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID) return undefined
@@ -25,6 +28,7 @@ export function AccountProvider({ children }) {
         if (cancelled) return
         setGoogleCredential(response.credential)
         setAccount(profile.user)
+        setSignInOpen(false)
         try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(profile.user)) } catch {}
       } catch (error) {
         if (!cancelled) {
@@ -39,12 +43,12 @@ export function AccountProvider({ children }) {
       if (!window.__railsaathiGoogleInitialized) {
         window.google.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
-          auto_select: true,
+          auto_select: false,
           callback: (response) => window.__railsaathiGoogleCredentialHandler?.(response),
         })
         window.__railsaathiGoogleInitialized = true
       }
-      window.google.accounts.id.prompt()
+      if (!cancelled) setGisReady(true)
     }
     if (window.google?.accounts?.id) initialize()
     else {
@@ -58,24 +62,69 @@ export function AccountProvider({ children }) {
         document.head.appendChild(script)
       }
       script.addEventListener('load', initialize)
+      script.addEventListener('error', () => {
+        if (!cancelled) setAccountError('Google sign-in could not load. Check your connection and try again.')
+      })
     }
     return () => { cancelled = true }
   }, [])
 
+  useEffect(() => {
+    if (!signInOpen || !gisReady || !googleButtonRef.current || !window.google?.accounts?.id) return
+    googleButtonRef.current.innerHTML = ''
+    window.google.accounts.id.renderButton(googleButtonRef.current, {
+      type: 'standard',
+      theme: 'filled_black',
+      size: 'large',
+      text: 'continue_with',
+      shape: 'pill',
+      width: 260,
+      logo_alignment: 'left',
+    })
+  }, [signInOpen, gisReady])
+
   const promptSignIn = () => {
-    if (window.google?.accounts?.id) window.google.accounts.id.prompt()
-    else setAccountError('Google sign-in is still loading. Please try again in a moment.')
+    setAccountError('')
+    if (!GOOGLE_CLIENT_ID) {
+      setAccountError('Google sign-in is not configured. Please try again later.')
+      setSignInOpen(true)
+      return
+    }
+    setSignInOpen(true)
   }
   const signOut = () => {
     window.google?.accounts?.id?.disableAutoSelect()
     setGoogleCredential(null)
     setAccount(null)
     setAccountError('')
+    setSignInOpen(false)
     try { localStorage.removeItem(ACCOUNT_KEY) } catch {}
   }
 
   const value = useMemo(() => ({ account, googleCredential, accountError, promptSignIn, signOut }), [account, googleCredential, accountError])
-  return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>
+  return (
+    <AccountContext.Provider value={value}>
+      {children}
+      {signInOpen && (
+        <div
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70 p-4"
+          role="presentation"
+          onMouseDown={(event) => { if (event.target === event.currentTarget) setSignInOpen(false) }}
+        >
+          <section className="w-full max-w-sm rounded-2xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] p-6 text-center shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="railsaathi-signin-title">
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-lg font-bold text-amber-500">R</div>
+            <h2 id="railsaathi-signin-title" className="text-lg font-bold text-[var(--c-text-main)]">Sign in to RailSaathi</h2>
+            <p className="mt-2 text-sm text-[var(--c-text-muted)]">Use your Google account to sync your preferences across devices.</p>
+            <div className="mt-5 flex min-h-11 justify-center">
+              {gisReady ? <div ref={googleButtonRef} /> : <p className="self-center text-xs text-[var(--c-text-muted)]">{GOOGLE_CLIENT_ID ? 'Loading Google sign-in…' : 'Google sign-in is not configured for this deployment.'}</p>}
+            </div>
+            {accountError && <p className="mt-3 text-xs text-red-400" role="alert">{accountError}</p>}
+            <button type="button" onClick={() => setSignInOpen(false)} className="mt-5 rounded-lg px-4 py-2 text-sm font-semibold text-[var(--c-text-muted)] hover:bg-[var(--c-slate-surface)]">Continue as guest / Close</button>
+          </section>
+        </div>
+      )}
+    </AccountContext.Provider>
+  )
 }
 
 export function useRailSaathiAccount() {
