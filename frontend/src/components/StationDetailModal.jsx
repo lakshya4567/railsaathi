@@ -64,7 +64,7 @@ export default function StationDetailModal({ stationCode, onClose, onSelectTrain
                 {station.code}
               </span>
               <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[var(--c-slate-surface)] text-[var(--c-text-main)] border border-[var(--c-slate-border)]">
-                {station.zone || '{t('modal.zoneNA')}'}
+                {station.zone || t('modal.zoneNA')}
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--c-text-main)]">{station.name}</h2>
