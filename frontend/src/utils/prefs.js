@@ -2,7 +2,7 @@
 // the saved home station to the assistant, so "from home" works).
 
 const KEY = 'railsaathi_prefs_v1'
-export const DEFAULT_PREFS = { home_station: null, speak: false, autoSendVoice: true, personalization_enabled: true }
+export const DEFAULT_PREFS = { home_station: null, speak: false, autoSendVoice: true, personalization_enabled: true, browser_translation_language: '' }
 
 export function loadPrefs() {
   try {
@@ -15,6 +15,7 @@ export function loadPrefs() {
       speak: raw.speak === true,
       autoSendVoice: raw.autoSendVoice !== false,
       personalization_enabled: raw.personalization_enabled !== false,
+      browser_translation_language: typeof raw.browser_translation_language === 'string' ? raw.browser_translation_language.slice(0, 12) : '',
     }
   } catch {
     return { ...DEFAULT_PREFS }
