@@ -35,6 +35,7 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
   const [syncError, setSyncError] = useState('')
 
   useEffect(() => { savePrefs(prefs) }, [prefs])
+  useEffect(() => { try { localStorage.setItem('railsaathi_theme', theme) } catch {} }, [theme])
 
   useEffect(() => {
     if (!googleCredential || !account) return
