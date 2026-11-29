@@ -41,6 +41,10 @@ function AppContent() {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
+  useEffect(() => {
+    document.documentElement.setAttribute('lang', lang)
+  }, [lang])
+
   const setLang = (l) => { setLangState(l); saveLang(l); document.documentElement.setAttribute('lang', l) }
   const t = makeT(lang)
 
