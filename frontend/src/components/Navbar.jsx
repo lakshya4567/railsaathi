@@ -60,9 +60,8 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
           <div className="header-actions">
             <span className="network-status"><i /> {t('nav.network')}</span>
             <div className="relative">
-              <button type="button" onClick={() => account ? setAccountMenuOpen((open) => !open) : promptSignIn()} className="inline-flex items-center gap-2 rounded-full border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] px-2 py-1.5 hover:border-amber-500/50 transition" aria-label={account ? 'Open account menu' : 'Sign in with Google'} aria-expanded={accountMenuOpen}>
+              <button type="button" onClick={() => account ? setAccountMenuOpen((open) => !open) : promptSignIn()} className="inline-flex items-center justify-center rounded-full border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] p-1.5 hover:border-amber-500/50 transition" aria-label={account ? 'Open account menu' : 'Sign in with Google'} aria-expanded={accountMenuOpen}>
                 {account?.picture ? <img src={account.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 rounded-full object-cover" /> : <span className="h-8 w-8 rounded-full bg-[var(--c-slate-surface)] flex items-center justify-center text-xs font-bold text-amber-500">RS</span>}
-                <span className="hidden xl:inline text-xs font-semibold text-[var(--c-text-main)]">{account?.name ? account.name.split(' ')[0] : 'Account'}</span>
               </button>
               {accountMenuOpen && account && (
                 <div className="absolute right-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] p-3 shadow-2xl">
