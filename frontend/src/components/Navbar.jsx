@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { HomeIcon, TrainIcon, StationIcon, MapIcon, SparkIcon, SunIcon, MoonIcon, TicketIcon, GlobeIcon, FoodIcon, SearchIcon, ClockIcon, CloseIcon } from './Icons'
+import { HomeIcon, TrainIcon, StationIcon, MapIcon, SparkIcon, SunIcon, MoonIcon, TicketIcon, GlobeIcon, FoodIcon, SearchIcon, ClockIcon, CloseIcon, SettingsIcon } from './Icons'
 import { makeT } from '../utils/i18n'
 import { useRailSaathiAccount } from '../context/AccountContext'
 
@@ -112,6 +112,11 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
                   <item.icon /> <span>{item.label}</span>
                 </button>
               ))}
+            </div>
+            <div className="features-sidebar-settings">
+              <button type="button" onClick={() => navigate('settings')} className={`features-sidebar-link ${activeTab === 'settings' ? 'active' : ''}`}>
+                <SettingsIcon /> <span>Settings</span>
+              </button>
             </div>
             <div className="features-sidebar-foot">Your railway companion, across India.</div>
           </aside>
