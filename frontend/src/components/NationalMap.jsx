@@ -7,6 +7,7 @@ import L from 'leaflet'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
 import markerShadow from 'leaflet/dist/images/marker-shadow.png'
 import { MapIcon, InfoIcon, Dot } from './Icons'
+import { makeT } from '../utils/i18n'
 
 let DefaultIcon = L.icon({
   iconUrl: markerIcon,
@@ -73,7 +74,8 @@ function OverlayMap({ overlay }) {
 
 // `embedded` (optional) renders just the map + route summary, for use inside the journey assistant.
 // `overlay` (optional) renders markers only (see OverlayMap) instead of loading a train route.
-export default function NationalMap({ initialTrainNumber, embedded = false, overlay = null }) {
+export default function NationalMap({ initialTrainNumber, embedded = false, overlay = null, lang = 'en' }) {
+  const t = makeT(lang)
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState([])
   const [selectedTrain, setSelectedTrain] = useState(null)
@@ -111,7 +113,7 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
       setSelectedTrain(trainNumber)
       setQuery(data.trainName)
     } catch (err) {
-      setError('Could not load map data for train.')
+      setError(t('map.failed'))
     } finally {
       setLoading(false)
     }
@@ -136,9 +138,9 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-500 text-xs font-mono font-bold uppercase tracking-wider mb-2">
             <span><MapIcon /></span>
-            <span>Geospatial Telemetry Grid</span>
+            <span>{t('map.eyebrow')}</span>
           </div>
-          <h1 className="text-3xl font-black">National Route Map</h1>
+          <h1 className="text-3xl font-black">{t('map.title')}</h1>
           <p className="text-sm text-[var(--c-text-muted)] mt-1">
             Search any train to render its complete ordered route geometry across OpenStreetMap.
           </p>
@@ -226,12 +228,12 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
                       <div className="text-[var(--c-text-main)] font-semibold">
                         <span className="inline-flex items-center gap-1.5">
                           <Dot className={isSource ? 'bg-emerald-500' : isDest ? 'bg-red-500' : 'bg-slate-400'} />
-                          {isSource ? 'Origin Station' : isDest ? 'Destination Station' : 'Intermediate Stop'}
+                          {isSource ? '{t('map.origin')}' : isDest ? '{t('map.destination')}' : '{t('map.intermediate')}'}
                         </span>
                       </div>
-                      <div className="text-[var(--c-text-muted)]">Arrival: <span className="font-mono text-[var(--c-text-main)]">{stop.arrivalTime || 'Starts here'}</span></div>
-                      <div className="text-[var(--c-text-muted)]">Departure: <span className="font-mono text-[var(--c-text-main)]">{stop.departureTime || 'Terminates here'}</span></div>
-                      <div className="text-[var(--c-text-muted)]">Journey Day: <span className="text-[var(--c-text-main)] font-mono">{stop.journeyDay}</span></div>
+                      <div className="text-[var(--c-text-muted)]">{t('map.arrival')} <span className="font-mono text-[var(--c-text-main)]">{stop.arrivalTime || '{t('map.starts')}'}</span></div>
+                      <div className="text-[var(--c-text-muted)]">{t('map.departure')} <span className="font-mono text-[var(--c-text-main)]">{stop.departureTime || '{t('map.ends')}'}</span></div>
+                      <div className="text-[var(--c-text-muted)]">{t('map.day')} <span className="text-[var(--c-text-main)] font-mono">{stop.journeyDay}</span></div>
                     </div>
                   </Popup>
                 </Marker>
