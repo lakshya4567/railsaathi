@@ -29,6 +29,12 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
   const [stationLoading, setStationLoading] = useState(false)
   const [notice, setNotice] = useState('')
   const [syncError, setSyncError] = useState('')
+  const browserLanguages = [
+    ['as', 'অসমীয়া'], ['bn', 'বাংলা'], ['brx', 'बड़ो'], ['doi', 'डोगरी'], ['gu', 'ગુજરાતી'],
+    ['kn', 'ಕನ್ನಡ'], ['ks', 'कॉशुर / كٲشُر'], ['gom', 'कोंकणी'], ['mai', 'मैथिली'], ['ml', 'മലയാളം'],
+    ['mni', 'মৈতৈলোন্'], ['mr', 'मराठी'], ['ne', 'नेपाली'], ['or', 'ଓଡ଼ିଆ'], ['pa', 'ਪੰਜਾਬੀ'],
+    ['sa', 'संस्कृतम्'], ['sat', 'ᱥᱟᱱᱛᱟᱲᱤ'], ['sd', 'سنڌي'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'], ['ur', 'اردو'],
+  ]
 
   useEffect(() => { savePrefs(prefs) }, [prefs])
   useEffect(() => { try { localStorage.setItem('railsaathi_theme', theme) } catch {} }, [theme])
@@ -64,6 +70,17 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
     setStationHits([])
     setNotice(t('settings.homeUpdated'))
   }
+  const chooseLanguage = (value) => {
+    if (value === 'en' || value === 'hi') {
+      setLang(value)
+      updatePref('browser_translation_language', '')
+      setNotice('')
+      return
+    }
+    updatePref('browser_translation_language', value)
+    setNotice(t('settings.browserTranslateSelected'))
+  }
+
   const clearLocalPrefs = () => {
     if (!window.confirm(t('settings.resetConfirm'))) return
     setPrefs({ ...DEFAULT_PREFS })
@@ -122,7 +139,42 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
 
           {section === 'preferences' && (
             <div className="settings-card settings-stack">
-              <div><strong>{t('settings.appLanguage')}</strong><small className="settings-help">{t('settings.appLanguageDesc')}</small><div className="settings-choice-row"><button type="button" className={lang === 'en' ? 'selected' : ''} onClick={() => setLang('en')}><GlobeIcon /> English</button><button type="button" className={lang === 'hi' ? 'selected' : ''} onClick={() => setLang('hi')}><GlobeIcon /> हिन्दी</button></div></div>
+              <div>
+                <strong>{t('settings.appLanguage')}</strong>
+                <small className="settings-help">{t('settings.appLanguageDesc')}</small>
+                <select className="settings-language-select" value={prefs.browser_translation_language || lang} onChange={(e) => chooseLanguage(e.target.value)} aria-label={t('settings.appLanguage')}>
+                  <option value="en">English — English</option>
+                  <option value="hi">हिन्दी — Hindi</option>
+                  <optgroup label="Other Indian languages · Browser translation">
+                    <option value="as">অসমীয়া — Assamese</option>
+                    <option value="bn">বাংলা — Bengali</option>
+                    <option value="brx">बड़ो — Bodo</option>
+                    <option value="doi">डोगरी — Dogri</option>
+                    <option value="gu">ગુજરાતી — Gujarati</option>
+                    <option value="kn">ಕನ್ನಡ — Kannada</option>
+                    <option value="ks">कॉशुर / كٲشُر — Kashmiri</option>
+                    <option value="gom">कोंकणी — Konkani</option>
+                    <option value="mai">मैथिली — Maithili</option>
+                    <option value="ml">മലയാളം — Malayalam</option>
+                    <option value="mni">মৈতৈলোন্ — Manipuri (Meitei)</option>
+                    <option value="mr">मराठी — Marathi</option>
+                    <option value="ne">नेपाली — Nepali</option>
+                    <option value="or">ଓଡ଼ିଆ — Odia</option>
+                    <option value="pa">ਪੰਜਾਬੀ — Punjabi</option>
+                    <option value="sa">संस्कृतम् — Sanskrit</option>
+                    <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ — Santali</option>
+                    <option value="sd">سنڌي — Sindhi</option>
+                    <option value="ta">தமிழ் — Tamil</option>
+                    <option value="te">తెలుగు — Telugu</option>
+                    <option value="ur">اردو — Urdu</option>
+                  </optgroup>
+                </select>
+                {prefs.browser_translation_language && <div className="settings-browser-translate-note" role="status">
+                  <strong>{t('settings.browserTranslateTitle')}</strong>
+                  <p>{t('settings.browserTranslateHow')}</p>
+                  <p>{t('settings.browserTranslateLimit')}</p>
+                </div>}
+              </div>
               <div className="settings-divider" />
               <div><strong>{t('settings.homeStation')}</strong><small className="settings-help">{t('settings.homeStationDesc')}</small>
                 {prefs.home_station ? <div className="settings-home-station"><span>{prefs.home_station.code}</span><strong>{prefs.home_station.name}</strong><button type="button" onClick={() => updatePref('home_station', null)}>{t('settings.remove')}</button></div> : <div className="settings-search-wrap"><SearchIcon /><input value={stationQuery} onChange={(e) => setStationQuery(e.target.value)} placeholder={t('settings.searchStation')} />{stationLoading && <small>{t('settings.searching')}</small>}</div>}
