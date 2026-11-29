@@ -89,19 +89,19 @@ export default function Stations({ onSelectStation, lang = 'en' }) {
       {loading ? (
         <div className="text-center py-24 text-[var(--c-text-muted)] font-mono font-semibold">{t('stations.loading')}</div>
       ) : stations.length === 0 ? (
-        <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] text-center py-24 text-[var(--c-text-muted)] rounded-3xl">No stations found matching query.</div>
+        <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] text-center py-24 text-[var(--c-text-muted)] rounded-3xl">{t('stations.none')}</div>
       ) : (
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] rounded-3xl overflow-hidden shadow-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[var(--c-obsidian)] border-b border-[var(--c-slate-border)] text-[var(--c-text-muted)] text-xs uppercase tracking-wider font-mono">
-                  <th className="p-4.5">Station Code</th>
-                  <th className="p-4.5">Station Name</th>
-                  <th className="p-4.5">State</th>
-                  <th className="p-4.5">Zone</th>
-                  <th className="p-4.5">Coordinates</th>
-                  <th className="p-4.5 text-center">Telemetry</th>
+                  <th className="p-4.5">{t('stations.code')}</th>
+                  <th className="p-4.5">{t('stations.name')}</th>
+                  <th className="p-4.5">{t('stations.state')}</th>
+                  <th className="p-4.5">{t('stations.zone')}</th>
+                  <th className="p-4.5">{t('stations.coordinates')}</th>
+                  <th className="p-4.5 text-center">{t('stations.telemetry')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--c-slate-border)] text-sm">
@@ -143,7 +143,7 @@ export default function Stations({ onSelectStation, lang = 'en' }) {
           {/* Pagination */}
           <div className="flex justify-between items-center p-6 bg-[var(--c-obsidian)] border-t border-[var(--c-slate-border)]">
             <span className="text-xs text-[var(--c-text-muted)] font-mono">
-              Page <span className="text-[var(--c-text-main)] font-bold">{page}</span> of <span className="text-[var(--c-text-main)] font-bold">{totalPages || 1}</span> (Total {total} stations)
+              Page <span className="text-[var(--c-text-main)] font-bold">{page}</span> {t('stations.of')} <span className="text-[var(--c-text-main)] font-bold">{totalPages || 1}</span> ({t('stations.total')} {total} stations)
             </span>
             <div className="flex gap-2">
               <button
