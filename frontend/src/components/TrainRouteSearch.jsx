@@ -157,19 +157,19 @@ export default function TrainRouteSearch({ lang = 'en' }) {
       </div>
 
       <form onSubmit={handleSearch} className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto] gap-3 items-end">
-        <StationPicker label="From station" value={fromText} selected={fromStation}
+        <StationPicker lang={lang} label={t('route.from')} value={fromText} selected={fromStation}
           onChange={(value) => { setFromText(value); setFromStation(null); setSearched(false) }}
           onSelect={(station) => { setFromStation(station); setFromText(`${station.name} (${station.code})`); setSearched(false) }}
-          placeholder="Search station name or code" />
+          placeholder={t('route.from')} />
         <button type="button" onClick={swapStations} title="Swap stations"
           className="h-12 w-12 justify-self-center rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-obsidian)] text-[var(--c-text-muted)] hover:text-amber-500 text-xl"><SwapIcon /></button>
-        <StationPicker label="To station" value={toText} selected={toStation}
+        <StationPicker lang={lang} label={t('route.to')} value={toText} selected={toStation}
           onChange={(value) => { setToText(value); setToStation(null); setSearched(false) }}
           onSelect={(station) => { setToStation(station); setToText(`${station.name} (${station.code})`); setSearched(false) }}
-          placeholder="Search destination station" />
+          placeholder={t('route.to')} />
         <button type="submit" disabled={loading}
           className="h-12 rounded-xl bg-amber-500 px-6 text-sm font-extrabold text-slate-950 hover:bg-amber-400 disabled:opacity-60">
-          {loading ? 'Searching…' : 'Find Trains'}
+          {loading ? t('route.loading') : t('route.search')}
         </button>
       </form>
 
