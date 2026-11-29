@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import AssistantBlocks from './AssistantBlocks'
+import { makeT } from '../utils/i18n'
 import { streamAssistantMessage } from '../services/api'
 
 const PAGE_ALIASES = [
@@ -23,6 +24,7 @@ function navigationIntent(raw) {
 export default function JourneyAIWidget({
   activeTab, onNavigate, onOpenServices, onSelectTrain, onSelectStation, onViewMap, lang = 'en',
 }) {
+  const t = makeT(lang)
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
@@ -190,13 +192,13 @@ export default function JourneyAIWidget({
       contextRef.current = result.context
       setMessages((current) => [...current, {
         role: 'assistant',
-        text: result.reply || 'I could not prepare an answer.',
+        text: result.reply || t('widget.failed'),
         blocks: result.blocks || [],
         demo: !!result.demo,
       }])
-      if (result.demo) setNotice('Some displayed information is a clearly labelled demonstration, not a live railway result.')
+      if (result.demo) setNotice(t('widget.notice'))
     } catch (error) {
-      if (requestId.current === id) setMessages((current) => [...current, { role: 'assistant', text: error.message || 'Journey AI is unavailable right now.', blocks: [], error: true }])
+      if (requestId.current === id) setMessages((current) => [...current, { role: 'assistant', text: error.message || t('widget.unavailable'), blocks: [], error: true }])
     } finally {
       if (requestId.current === id) setBusy(false)
     }
@@ -245,7 +247,7 @@ export default function JourneyAIWidget({
                   ? 'ml-8 rounded-xl bg-amber-500/10 px-3 py-2.5 text-sm text-[var(--c-text-main)]'
                   : `mr-2 rounded-xl ${message.error ? 'border border-red-500/30 bg-red-500/5' : 'bg-[var(--c-obsidian)]'} px-3 py-2.5 text-sm leading-relaxed text-[var(--c-text-main)]`}>
                   {message.text}
-                  {message.demo && <div className="mt-2 text-[11px] font-bold text-amber-400">DEMO information</div>}
+                  {message.demo && <div className="mt-2 text-[11px] font-bold text-amber-400">{t('widget.demo')}</div>}
                 </div>
                 {message.role === 'assistant' && message.blocks?.length > 0 && (
                   <AssistantBlocks
@@ -274,17 +276,17 @@ export default function JourneyAIWidget({
                 </ol>
               </div>
             )}
-            {busy && <div className="px-2 text-xs text-amber-400">Journey AI is working with your railway data…</div>}
+            {busy && <div className="px-2 text-xs text-amber-400">{t('widget.working')}</div>}
             {notice && <p role="status" className="rounded-lg bg-amber-500/10 p-3 text-xs text-amber-300">{notice}</p>}
           </div>
 
           <form onSubmit={submit} className="flex shrink-0 gap-2 border-t border-[var(--c-slate-border)] p-3">
-            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} maxLength={500} placeholder="Ask about trains, stations or journeys…" className="min-w-0 flex-1 rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-obsidian)] px-3 py-2.5 text-sm text-[var(--c-text-main)] outline-none focus:border-amber-500" />
+            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} maxLength={500} placeholder={t('widget.placeholder')} className="min-w-0 flex-1 rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-obsidian)] px-3 py-2.5 text-sm text-[var(--c-text-main)] outline-none focus:border-amber-500" />
             {busy
-              ? <button type="button" onClick={stop} className="rounded-xl bg-red-500 px-3 text-sm font-bold text-white">Stop</button>
-              : <button type="submit" disabled={!input.trim()} className="rounded-xl bg-amber-500 px-4 text-sm font-black text-slate-950 disabled:opacity-50">Send</button>}
+              ? <button type="button" onClick={stop} className="rounded-xl bg-red-500 px-3 text-sm font-bold text-white">{t('widget.stop')}</button>
+              : <button type="submit" disabled={!input.trim()} className="rounded-xl bg-amber-500 px-4 text-sm font-black text-slate-950 disabled:opacity-50">{t('widget.send')}</button>}
           </form>
-          <p className="px-3 pb-2 text-[10px] text-[var(--c-text-muted)]">Uses stored timetable data, not live train tracking. Review information before making travel decisions.</p>
+          <p className="px-3 pb-2 text-[10px] text-[var(--c-text-muted)]">{t('widget.footnote')}</p>
         </section>
       )}
       {cursorEnabled && cursorVisible && (
