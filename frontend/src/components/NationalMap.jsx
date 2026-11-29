@@ -142,7 +142,7 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
           </div>
           <h1 className="text-3xl font-black">{t('map.title')}</h1>
           <p className="text-sm text-[var(--c-text-muted)] mt-1">
-            Search any train to render its complete ordered route geometry across OpenStreetMap.
+            {t('map.searchHint')}
           </p>
         </div>
 
@@ -151,7 +151,7 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
             type="text"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
-            placeholder="Search train by number or name (e.g. 12951, Rajdhani)..."
+            placeholder={t('map.search')}
             className="input bg-[var(--c-obsidian)] border-[var(--c-slate-border)] text-sm py-3 px-4 rounded-xl w-full"
           />
 
@@ -182,7 +182,7 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
         <div className="network-map-note p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-400 text-xs flex items-center space-x-3">
           <InfoIcon className="text-base" />
           <span>
-            <strong>Telemetry Note:</strong> Polylines connect scheduled sequence stops linearly and do not represent physical railway track curves.
+            <strong>{t('map.telemetryNote')}</strong>
           </span>
         </div>
       </div>
