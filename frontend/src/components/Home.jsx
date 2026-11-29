@@ -23,7 +23,7 @@ export default function Home({ setActiveTab, onSelectTrain, onSelectStation, onA
           <div className="hero-station-label label-right"><span>02</span> CONNECT</div>
         </div>
 
-        <div className="home-route-search"><TrainRouteSearch /></div>
+        <div className="home-route-search"><TrainRouteSearch lang={lang} /></div>
       </section>
 
       <section className="explore-section">
