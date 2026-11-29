@@ -81,7 +81,7 @@ function AppContent() {
           <Stations lang={lang} onSelectStation={(code) => setSelectedStationCode(code)} />
         )}
         {activeTab === 'map' && (
-          <NationalMap initialTrainNumber={mapInitialTrain} />
+          <NationalMap initialTrainNumber={mapInitialTrain} lang={lang} />
         )}
         {activeTab === 'assistant' && (
           <JourneyAssistant
