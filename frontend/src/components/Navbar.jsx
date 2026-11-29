@@ -45,7 +45,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
             </button>
             <button className="brand-lockup" onClick={() => navigate('home')} aria-label="RailSaathi overview">
               <span className="brand-mark"><span>R</span><i /></span>
-              <span className="brand-copy"><strong>Railsaathi<span>.</span></strong><small>INDIA, CONNECTED BY RAIL</small></span>
+              <span className="brand-copy"><strong>Railsaathi<span>.</span></strong><small>{t('nav.brandTag')}</small></span>
             </button>
           </div>
 
@@ -58,7 +58,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
           </nav>
 
           <div className="header-actions">
-            <span className="network-status"><i /> NETWORK DIRECTORY</span>
+            <span className="network-status"><i /> {t('nav.network')}</span>
             <div className="relative">
               <button type="button" onClick={() => account ? setAccountMenuOpen((open) => !open) : promptSignIn()} className="inline-flex items-center gap-2 rounded-full border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] px-2 py-1.5 hover:border-amber-500/50 transition" aria-label={account ? 'Open account menu' : 'Sign in with Google'} aria-expanded={accountMenuOpen}>
                 {account?.picture ? <img src={account.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 rounded-full object-cover" /> : <span className="h-8 w-8 rounded-full bg-[var(--c-slate-surface)] flex items-center justify-center text-xs font-bold text-amber-500">RS</span>}
@@ -70,8 +70,8 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
                     {account.picture ? <img src={account.picture} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded-full object-cover" /> : <span className="h-10 w-10 rounded-full bg-[var(--c-slate-surface)]" />}
                     <div className="min-w-0"><div className="truncate text-sm font-bold text-[var(--c-text-main)]">{account.name || 'RailSaathi account'}</div><div className="truncate text-xs text-[var(--c-text-muted)]">{account.email}</div></div>
                   </div>
-                  <button type="button" onClick={() => { setAccountMenuOpen(false); navigate('assistant') }} className="mt-3 w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-[var(--c-text-main)] hover:bg-[var(--c-slate-surface)]">Journey AI settings</button>
-                  <button type="button" onClick={() => { signOut(); setAccountMenuOpen(false) }} className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-red-400 hover:bg-[var(--c-slate-surface)]">Sign out</button>
+                  <button type="button" onClick={() => { setAccountMenuOpen(false); navigate('assistant') }} className="mt-3 w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-[var(--c-text-main)] hover:bg-[var(--c-slate-surface)]">{t('nav.accountSettings')}</button>
+                  <button type="button" onClick={() => { signOut(); setAccountMenuOpen(false) }} className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-red-400 hover:bg-[var(--c-slate-surface)]">{t('nav.signOut')}</button>
                 </div>
               )}
             </div>
@@ -94,11 +94,11 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
           <button className="features-sidebar-backdrop" type="button" aria-label="Close features menu" onClick={() => setSidebarOpen(false)} />
           <aside className="features-sidebar" id="features-sidebar" aria-label="All RailSaathi features">
             <div className="features-sidebar-head">
-              <div><span className="features-sidebar-kicker">RAILSAATHI MENU</span><h2>All Features</h2></div>
+              <div><span className="features-sidebar-kicker">{t('nav.menu')}</span><h2>{t('nav.allFeatures')}</h2></div>
               <button type="button" className="features-sidebar-close" onClick={() => setSidebarOpen(false)} aria-label="Close menu"><CloseIcon /></button>
             </div>
             <div className="features-sidebar-section">
-              <span className="features-sidebar-label">EXPLORE</span>
+              <span className="features-sidebar-label">{t('nav.explore')}</span>
               {navItems.map(item => (
                 <button type="button" key={item.id} onClick={() => navigate(item.id)} className={`features-sidebar-link ${activeTab === item.id ? 'active' : ''}`}>
                   <item.icon /> <span>{item.key ? t(item.key) : item.label}</span>
@@ -106,7 +106,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
               ))}
             </div>
             <div className="features-sidebar-section">
-              <span className="features-sidebar-label">RAILWAY SERVICES</span>
+              <span className="features-sidebar-label">{t('nav.railwayServices')}</span>
               {SERVICE_LINKS.map(item => (
                 <button type="button" key={item.id} onClick={() => openService(item.id)} className={`features-sidebar-link ${activeTab === 'services' ? 'active' : ''}`}>
                   <item.icon /> <span>{item.key ? t(item.key) : item.label}</span>
@@ -118,7 +118,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
                 <SettingsIcon /> <span>{t('nav.settings')}</span>
               </button>
             </div>
-            <div className="features-sidebar-foot">Your railway companion, across India.</div>
+            <div className="features-sidebar-foot">{t('nav.sidebarFooter')}</div>
           </aside>
         </div>
       )}
