@@ -1,16 +1,18 @@
 import React from 'react'
+import { makeT } from '../utils/i18n'
 import { SparkIcon, TrainIcon, StationIcon, MapIcon, WaveIcon, CrosshairIcon, ZigzagIcon, ArrowRightIcon } from './Icons'
 import TrainRouteSearch from './TrainRouteSearch'
 
-export default function Home({ setActiveTab, onSelectTrain, onSelectStation, onAskAI }) {
+export default function Home({ setActiveTab, onSelectTrain, onSelectStation, onAskAI, lang = 'en' }) {
+  const t = makeT(lang)
   return (
     <div className="home-page">
       <section className="home-hero">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-line" /> YOUR JOURNEY STARTS HERE</div>
-          <h1>India is a little<br /><em>closer by train.</em></h1>
-          <p>Explore trains, discover stations and understand the routes that connect the country.</p>
-          <div className="hero-trust"><span><SparkIcon /></span> One railway network. Countless journeys.</div>
+          <div className="eyebrow"><span className="eyebrow-line" /> {t('home.eyebrow')}</div>
+          <h1>{t('home.title')}<br /><em>{t('home.titleAccent')}</em></h1>
+          <p>{t('home.intro')}</p>
+          <div className="hero-trust"><span><SparkIcon /></span> {t('home.trust')}</div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="hero-sun" />
@@ -25,11 +27,11 @@ export default function Home({ setActiveTab, onSelectTrain, onSelectStation, onA
       </section>
 
       <section className="explore-section">
-        <div className="section-heading"><div><span className="mini-eyebrow">THE RAILSAATHI EXPERIENCE</span><h2>Everything for the journey.</h2></div><span className="section-aside">BUILT AROUND THE WAY INDIA TRAVELS</span></div>
+        <div className="section-heading"><div><span className="mini-eyebrow">{t('home.experience')}</span><h2>{t('home.everything')}</h2></div><span className="section-aside">{t('home.aside')}</span></div>
         <div className="feature-grid">
-          <button className="feature-card feature-trains" onClick={() => setActiveTab('trains')}><span className="feature-index">01 / EXPLORE</span><span className="feature-icon"><TrainIcon /></span><h3>Find your train.</h3><p>Browse train services, discover routes and explore complete stop-by-stop timetables.</p><span className="feature-link">Explore trains <ArrowRightIcon className="ml-1" /></span><span className="feature-decoration rail-decoration"><WaveIcon strokeWidth={0.8} /></span></button>
-          <button className="feature-card feature-stations" onClick={() => setActiveTab('stations')}><span className="feature-index">02 / DISCOVER</span><span className="feature-icon"><StationIcon /></span><h3>Know your station.</h3><p>Look up railway stations, codes, locations and the trains that connect there.</p><span className="feature-link">Browse stations <ArrowRightIcon className="ml-1" /></span><span className="feature-decoration station-decoration"><CrosshairIcon strokeWidth={0.8} /></span></button>
-          <button className="feature-card feature-map" onClick={() => setActiveTab('map')}><span className="feature-index">03 / VISUALISE</span><span className="feature-icon"><MapIcon /></span><h3>See the network.</h3><p>Follow routes across the country and see how railway journeys fit together.</p><span className="feature-link">Open route map <ArrowRightIcon className="ml-1" /></span><span className="feature-decoration map-decoration"><ZigzagIcon strokeWidth={0.8} /></span></button>
+          <button className="feature-card feature-trains" onClick={() => setActiveTab('trains')}><span className="feature-index">01 / EXPLORE</span><span className="feature-icon"><TrainIcon /></span><h3>{t('home.find')}</h3><p>{t('home.trainsDesc')}</p><span className="feature-link">{t('home.exploreTrains')} <ArrowRightIcon className="ml-1" /></span><span className="feature-decoration rail-decoration"><WaveIcon strokeWidth={0.8} /></span></button>
+          <button className="feature-card feature-stations" onClick={() => setActiveTab('stations')}><span className="feature-index">02 / DISCOVER</span><span className="feature-icon"><StationIcon /></span><h3>{t('home.know')}</h3><p>{t('home.stationsDesc')}</p><span className="feature-link">{t('home.browseStations')} <ArrowRightIcon className="ml-1" /></span><span className="feature-decoration station-decoration"><CrosshairIcon strokeWidth={0.8} /></span></button>
+          <button className="feature-card feature-map" onClick={() => setActiveTab('map')}><span className="feature-index">03 / VISUALISE</span><span className="feature-icon"><MapIcon /></span><h3>{t('home.network')}</h3><p>{t('home.mapDesc')}</p><span className="feature-link">{t('home.openMap')} <ArrowRightIcon className="ml-1" /></span><span className="feature-decoration map-decoration"><ZigzagIcon strokeWidth={0.8} /></span></button>
         </div>
       </section>
 
