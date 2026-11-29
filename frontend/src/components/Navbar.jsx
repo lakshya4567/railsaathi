@@ -8,15 +8,15 @@ const NAV = [
   { id: 'trains', key: 'nav.trains', icon: TrainIcon },
   { id: 'stations', key: 'nav.stations', icon: StationIcon },
   { id: 'map', key: 'nav.map', icon: MapIcon },
-  { id: 'live-tracking', label: 'Live Tracking', icon: TrainIcon },
+  { id: 'live-tracking', key: 'nav.liveTracking', icon: TrainIcon },
   { id: 'assistant', key: 'nav.assistant', icon: SparkIcon },
 ]
 
 const SERVICE_LINKS = [
-  { id: 'pnr', label: 'PNR Finder', icon: SearchIcon },
-  { id: 'food', label: 'Food on Train', icon: FoodIcon },
-  { id: 'fare', label: 'Fare & Seat Finder', icon: TicketIcon },
-  { id: 'live', label: 'Train Status', icon: ClockIcon },
+  { id: 'pnr', key: 'nav.pnr', icon: SearchIcon },
+  { id: 'food', key: 'nav.food', icon: FoodIcon },
+  { id: 'fare', key: 'nav.fare', icon: TicketIcon },
+  { id: 'live', key: 'nav.trainStatus', icon: ClockIcon },
 ]
 
 export default function Navbar({ activeTab, setActiveTab, onOpenServices = () => {}, theme, setTheme, lang = 'en', setLang = () => {} }) {
@@ -101,7 +101,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
               <span className="features-sidebar-label">EXPLORE</span>
               {navItems.map(item => (
                 <button type="button" key={item.id} onClick={() => navigate(item.id)} className={`features-sidebar-link ${activeTab === item.id ? 'active' : ''}`}>
-                  <item.icon /> <span>{item.label}</span>
+                  <item.icon /> <span>{item.key ? t(item.key) : item.label}</span>
                 </button>
               ))}
             </div>
@@ -115,7 +115,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
             </div>
             <div className="features-sidebar-settings">
               <button type="button" onClick={() => navigate('settings')} className={`features-sidebar-link ${activeTab === 'settings' ? 'active' : ''}`}>
-                <SettingsIcon /> <span>Settings</span>
+                <SettingsIcon /> <span>{t('nav.settings')}</span>
               </button>
             </div>
             <div className="features-sidebar-foot">Your railway companion, across India.</div>
