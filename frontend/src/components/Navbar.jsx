@@ -109,7 +109,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
               <span className="features-sidebar-label">RAILWAY SERVICES</span>
               {SERVICE_LINKS.map(item => (
                 <button type="button" key={item.id} onClick={() => openService(item.id)} className={`features-sidebar-link ${activeTab === 'services' ? 'active' : ''}`}>
-                  <item.icon /> <span>{item.label}</span>
+                  <item.icon /> <span>{item.key ? t(item.key) : item.label}</span>
                 </button>
               ))}
             </div>
