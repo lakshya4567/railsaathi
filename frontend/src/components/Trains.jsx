@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react'
 import { getTrains, searchTrains } from '../services/api'
 import { TrainIcon, ArrowRightIcon } from './Icons'
 import TrainRouteSearch from './TrainRouteSearch'
+import { makeT } from '../utils/i18n'
 
-export default function Trains({ onSelectTrain }) {
+export default function Trains({ onSelectTrain, lang = 'en' }) {
+  const t = makeT(lang)
   const [trains, setTrains] = useState([])
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
@@ -25,7 +27,7 @@ export default function Trains({ onSelectTrain }) {
       setTrains(data.results)
       setTotal(data.total)
     } catch (err) {
-      setError('Failed to load trains. Please check connection.')
+      setError(t('trains.failed'))
     } finally {
       setLoading(false)
     }
@@ -63,11 +65,11 @@ export default function Trains({ onSelectTrain }) {
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
             <span><TrainIcon /></span>
-            <span>Master Timetable Database</span>
+            <span>{t('trains.badge')}</span>
           </div>
-          <h1 className="text-3xl font-black">Train Schedules & Routes</h1>
+          <h1 className="text-3xl font-black">{t('trains.title')}</h1>
           <p className="text-sm text-[var(--c-text-muted)] mt-1">
-            Displaying <span className="text-amber-500 font-bold">{total}</span> verified passenger train services across India
+            Displaying <span className="text-amber-500 font-bold">{total}</span> {t('trains.count')}
           </p>
         </div>
 
@@ -76,7 +78,7 @@ export default function Trains({ onSelectTrain }) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search train number or name..."
+            placeholder={t('trains.placeholder')}
             className="input w-full md:w-80 bg-[var(--c-obsidian)] border-[var(--c-slate-border)] text-sm py-3 px-4 rounded-xl"
           />
           <button type="submit" className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-md whitespace-nowrap">
@@ -88,7 +90,7 @@ export default function Trains({ onSelectTrain }) {
       {error && <div className="p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-sm font-mono">{error}</div>}
 
       {loading ? (
-        <div className="text-center py-24 text-[var(--c-text-muted)] font-mono font-semibold">Loading train records...</div>
+        <div className="text-center py-24 text-[var(--c-text-muted)] font-mono font-semibold">{t('trains.loading')}</div>
       ) : trains.length === 0 ? (
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] text-center py-24 text-[var(--c-text-muted)] rounded-3xl">No trains found matching query.</div>
       ) : (
