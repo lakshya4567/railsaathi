@@ -59,7 +59,7 @@ export default function Trains({ onSelectTrain, lang = 'en' }) {
 
   return (
     <div className="space-y-6 pb-16 animate-fade-in">
-      <TrainRouteSearch />
+      <TrainRouteSearch lang={lang} />
       {/* Header bar */}
       <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] rounded-3xl p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 shadow-xl">
         <div>
