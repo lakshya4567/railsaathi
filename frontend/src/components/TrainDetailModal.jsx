@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { getTrainDetail, getTrainPosition } from '../services/api'
 import { CloseIcon, MapIcon } from './Icons'
+import { makeT } from '../utils/i18n'
 
-export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
+export default function TrainDetailModal({ trainNumber, onClose, onViewMap, lang = 'en' }) {
+  const t = makeT(lang)
   const [train, setTrain] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -19,7 +21,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
         const data = await getTrainDetail(trainNumber)
         setTrain(data)
       } catch (err) {
-        setError('Failed to load train details.')
+        setError(t('modal.loadingTrain'))
       } finally {
         setLoading(false)
       }
@@ -45,7 +47,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
     return (
       <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[400] flex items-center justify-center p-4">
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] p-8 rounded-3xl text-center shadow-2xl">
-          <p className="text-[var(--c-text-muted)] font-mono font-semibold">Loading train telemetry...</p>
+          <p className="text-[var(--c-text-muted)] font-mono font-semibold">{t('modal.loadingTrain')}</p>
         </div>
       </div>
     )
@@ -55,7 +57,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
     return (
       <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[400] flex items-center justify-center p-4">
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] p-8 rounded-3xl text-center space-y-4 max-w-md w-full shadow-2xl">
-          <p className="text-red-400 font-bold">{error || 'Train not found'}</p>
+          <p className="text-red-400 font-bold">{error || t('modal.trainMissing')}</p>
           <button onClick={onClose} className="px-6 py-2.5 rounded-xl bg-[var(--c-slate-surface)] border border-[var(--c-slate-border)] text-xs font-bold w-full">
             Close
           </button>
@@ -102,7 +104,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
                 : 'border-transparent text-[var(--c-text-muted)] hover:text-[var(--c-text-main)]'
             }`}
           >
-            Timetable & Route ({train.completeOrderedRoute?.length || 0} Stops)
+            {t('modal.timetable')} ({train.completeOrderedRoute?.length || 0} {t('modal.stops')})
           </button>
           <button
             onClick={() => setActiveTab('position')}
@@ -132,7 +134,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
           {activeTab === 'timetable' ? (
             <div className="space-y-6">
               <div className="bg-[var(--c-obsidian)] border border-[var(--c-slate-border)] p-4 rounded-2xl flex flex-wrap gap-6 items-center">
-                <span className="text-xs font-mono font-bold uppercase text-[var(--c-text-muted)] tracking-wider">Running Days:</span>
+                <span className="text-xs font-mono font-bold uppercase text-[var(--c-text-muted)] tracking-wider">{t('modal.runningDays')}</span>
                 <div className="flex gap-2">
                   {['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].map((d) => {
                     const active = train.runningDays?.[d]
@@ -155,12 +157,12 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
                   <thead>
                     <tr className="bg-[var(--c-slate-dark)] border-b border-[var(--c-slate-border)] text-[var(--c-text-muted)] text-xs uppercase tracking-wider font-mono">
                       <th className="p-4">#</th>
-                      <th className="p-4">Station Name</th>
-                      <th className="p-4">Code</th>
-                      <th className="p-4">Arrival</th>
-                      <th className="p-4">Departure</th>
-                      <th className="p-4">Day</th>
-                      <th className="p-4 text-right">Distance</th>
+                      <th className="p-4">{t('modal.stationName')}</th>
+                      <th className="p-4">{t('modal.code')}</th>
+                      <th className="p-4">{t('modal.arrival')}</th>
+                      <th className="p-4">{t('modal.departure')}</th>
+                      <th className="p-4">{t('modal.day')}</th>
+                      <th className="p-4 text-right">{t('modal.distance')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--c-slate-border)]">
@@ -169,7 +171,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap }) {
                         <td className="p-4 font-mono text-[var(--c-text-dim)] font-semibold">{stop.sequence}</td>
                         <td className="p-4 font-bold text-[var(--c-text-main)]">{stop.stationName}</td>
                         <td className="p-4 font-mono font-bold text-amber-500">{stop.stationCode}</td>
-                        <td className="p-4 font-mono text-[var(--c-text-muted)]">{stop.arrivalTime || 'Starts'}</td>
+                        <td className="p-4 font-mono text-[var(--c-text-muted)]">{stop.arrivalTime || t('modal.starts')}</td>
                         <td className="p-4 font-mono text-[var(--c-text-muted)]">{stop.departureTime || 'Terminates'}</td>
                         <td className="p-4 text-[var(--c-text-muted)] font-medium">Day {stop.journeyDay}</td>
                         <td className="p-4 text-right font-mono text-[var(--c-text-muted)]">
