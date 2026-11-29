@@ -151,7 +151,7 @@ export default function TrainRouteSearch({ lang = 'en' }) {
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-amber-500 mb-1">Plan your route</div>
           <h2 className="text-xl sm:text-2xl font-black text-[var(--c-text-main)]">Find trains between stations</h2>
-          <p className="text-sm text-[var(--c-text-muted)] mt-1">Search trains that stop at both stations in the correct journey order.</p>
+          <p className="text-sm text-[var(--c-text-muted)] mt-1">{t('route.description')}</p>
         </div>
         <span className="self-start sm:self-auto rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-500">Powered by RailSaathi database</span>
       </div>
@@ -160,13 +160,13 @@ export default function TrainRouteSearch({ lang = 'en' }) {
         <StationPicker lang={lang} label={t('route.from')} value={fromText} selected={fromStation}
           onChange={(value) => { setFromText(value); setFromStation(null); setSearched(false) }}
           onSelect={(station) => { setFromStation(station); setFromText(`${station.name} (${station.code})`); setSearched(false) }}
-          placeholder={t('route.from')} />
+          placeholder={t('route.fromPlaceholder')} />
         <button type="button" onClick={swapStations} title="Swap stations"
           className="h-12 w-12 justify-self-center rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-obsidian)] text-[var(--c-text-muted)] hover:text-amber-500 text-xl"><SwapIcon /></button>
         <StationPicker lang={lang} label={t('route.to')} value={toText} selected={toStation}
           onChange={(value) => { setToText(value); setToStation(null); setSearched(false) }}
           onSelect={(station) => { setToStation(station); setToText(`${station.name} (${station.code})`); setSearched(false) }}
-          placeholder={t('route.to')} />
+          placeholder={t('route.toPlaceholder')} />
         <button type="submit" disabled={loading}
           className="h-12 rounded-xl bg-amber-500 px-6 text-sm font-extrabold text-slate-950 hover:bg-amber-400 disabled:opacity-60">
           {loading ? t('route.loading') : t('route.search')}
