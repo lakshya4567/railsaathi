@@ -612,3 +612,9 @@ main .network-map-note svg {
   .settings-nav button small { font-size:12px; }
   .settings-content-heading h2 { font-size:27px; }
 }
+
+/* Preferred browser translation language */
+.settings-language-select { display:block;width:100%;max-width:560px;margin-top:13px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:14px; }
+.settings-browser-translate-note { max-width:680px;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink); }
+.settings-browser-translate-note strong { display:block;font-size:14px; }
+.settings-browser-translate-note p { margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.65; }
