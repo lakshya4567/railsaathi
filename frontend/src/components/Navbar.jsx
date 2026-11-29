@@ -61,12 +61,12 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
             <span className="network-status"><i /> {t('nav.network')}</span>
             <div className="relative">
               <button type="button" onClick={() => account ? setAccountMenuOpen((open) => !open) : promptSignIn()} className="inline-flex items-center justify-center rounded-full border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] p-1.5 hover:border-amber-500/50 transition" aria-label={account ? 'Open account menu' : 'Sign in with Google'} aria-expanded={accountMenuOpen}>
-                {account?.picture ? <img src={account.picture} alt="" referrerPolicy="no-referrer" className="h-8 w-8 rounded-full object-cover" /> : <span className="h-8 w-8 rounded-full bg-[var(--c-slate-surface)] flex items-center justify-center text-xs font-bold text-amber-500">RS</span>}
+                {account?.picture ? <span className="block h-8 w-8 shrink-0 overflow-hidden rounded-full"><img src={account.picture} alt="" referrerPolicy="no-referrer" className="!block !h-full !w-full !max-h-full !max-w-full !rounded-full object-cover" /></span> : <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--c-slate-surface)] text-xs font-bold text-amber-500">RS</span>}
               </button>
               {accountMenuOpen && account && (
                 <div className="absolute right-0 top-full mt-2 z-50 w-64 rounded-2xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] p-3 shadow-2xl">
                   <div className="flex items-center gap-3 min-w-0">
-                    {account.picture ? <img src={account.picture} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded-full object-cover" /> : <span className="h-10 w-10 rounded-full bg-[var(--c-slate-surface)]" />}
+                    {account.picture ? <span className="block h-10 w-10 shrink-0 overflow-hidden rounded-full"><img src={account.picture} alt="" referrerPolicy="no-referrer" className="!block !h-full !w-full !max-h-full !max-w-full !rounded-full object-cover" /></span> : <span className="h-10 w-10 shrink-0 rounded-full bg-[var(--c-slate-surface)]" />}
                     <div className="min-w-0"><div className="truncate text-sm font-bold text-[var(--c-text-main)]">{account.name || 'RailSaathi account'}</div><div className="truncate text-xs text-[var(--c-text-muted)]">{account.email}</div></div>
                   </div>
                   <button type="button" onClick={() => { setAccountMenuOpen(false); navigate('assistant') }} className="mt-3 w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-[var(--c-text-main)] hover:bg-[var(--c-slate-surface)]">{t('nav.accountSettings')}</button>
