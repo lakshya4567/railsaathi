@@ -92,20 +92,20 @@ export default function Trains({ onSelectTrain, lang = 'en' }) {
       {loading ? (
         <div className="text-center py-24 text-[var(--c-text-muted)] font-mono font-semibold">{t('trains.loading')}</div>
       ) : trains.length === 0 ? (
-        <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] text-center py-24 text-[var(--c-text-muted)] rounded-3xl">No trains found matching query.</div>
+        <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] text-center py-24 text-[var(--c-text-muted)] rounded-3xl">{t('trains.none')}</div>
       ) : (
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] rounded-3xl overflow-hidden shadow-2xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-[var(--c-obsidian)] border-b border-[var(--c-slate-border)] text-[var(--c-text-muted)] text-xs uppercase tracking-wider font-mono">
-                  <th className="p-4.5">Train No.</th>
-                  <th className="p-4.5">Train Name</th>
-                  <th className="p-4.5">Type</th>
-                  <th className="p-4.5">Source</th>
-                  <th className="p-4.5">Destination</th>
-                  <th className="p-4.5 text-right">Distance</th>
-                  <th className="p-4.5 text-center">Telemetry</th>
+                  <th className="p-4.5">{t('trains.number')}</th>
+                  <th className="p-4.5">{t('trains.name')}</th>
+                  <th className="p-4.5">{t('trains.type')}</th>
+                  <th className="p-4.5">{t('trains.source')}</th>
+                  <th className="p-4.5">{t('trains.destination')}</th>
+                  <th className="p-4.5 text-right">{t('trains.distance')}</th>
+                  <th className="p-4.5 text-center">{t('trains.telemetry')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--c-slate-border)] text-sm">
@@ -144,7 +144,7 @@ export default function Trains({ onSelectTrain, lang = 'en' }) {
           {/* Pagination */}
           <div className="flex justify-between items-center p-6 bg-[var(--c-obsidian)] border-t border-[var(--c-slate-border)]">
             <span className="text-xs text-[var(--c-text-muted)] font-mono">
-              Page <span className="text-[var(--c-text-main)] font-bold">{page}</span> of <span className="text-[var(--c-text-main)] font-bold">{totalPages || 1}</span> (Total {total} trains)
+              Page <span className="text-[var(--c-text-main)] font-bold">{page}</span> {t('trains.of')} <span className="text-[var(--c-text-main)] font-bold">{totalPages || 1}</span> ({t('trains.total')} {total} trains)
             </span>
             <div className="flex gap-2">
               <button
