@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { getStations, searchStations } from '../services/api'
 import { StationIcon, ArrowRightIcon } from './Icons'
+import { makeT } from '../utils/i18n'
 
-export default function Stations({ onSelectStation }) {
+export default function Stations({ onSelectStation, lang = 'en' }) {
+  const t = makeT(lang)
   const [stations, setStations] = useState([])
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
@@ -24,7 +26,7 @@ export default function Stations({ onSelectStation }) {
       setStations(data.results)
       setTotal(data.total)
     } catch (err) {
-      setError('Failed to load stations.')
+      setError(t('stations.failed'))
     } finally {
       setLoading(false)
     }
@@ -60,11 +62,11 @@ export default function Stations({ onSelectStation }) {
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
             <span><StationIcon /></span>
-            <span>Station Network Registry</span>
+            <span>{t('stations.badge')}</span>
           </div>
-          <h1 className="text-3xl font-black">Station Directory</h1>
+          <h1 className="text-3xl font-black">{t('stations.title')}</h1>
           <p className="text-sm text-[var(--c-text-muted)] mt-1">
-            Displaying <span className="text-amber-500 font-bold">{total}</span> verified station nodes across India
+            Displaying <span className="text-amber-500 font-bold">{total}</span> {t('stations.count')}
           </p>
         </div>
 
@@ -73,7 +75,7 @@ export default function Stations({ onSelectStation }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search station code or name..."
+            placeholder={t('stations.placeholder')}
             className="input w-full md:w-80 bg-[var(--c-obsidian)] border-[var(--c-slate-border)] text-sm py-3 px-4 rounded-xl"
           />
           <button type="submit" className="px-6 py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm rounded-xl transition shadow-md whitespace-nowrap">
@@ -85,7 +87,7 @@ export default function Stations({ onSelectStation }) {
       {error && <div className="p-4 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-sm font-mono">{error}</div>}
 
       {loading ? (
-        <div className="text-center py-24 text-[var(--c-text-muted)] font-mono font-semibold">Loading station records...</div>
+        <div className="text-center py-24 text-[var(--c-text-muted)] font-mono font-semibold">{t('stations.loading')}</div>
       ) : stations.length === 0 ? (
         <div className="bg-[var(--c-slate-dark)] border border-[var(--c-slate-border)] text-center py-24 text-[var(--c-text-muted)] rounded-3xl">No stations found matching query.</div>
       ) : (
