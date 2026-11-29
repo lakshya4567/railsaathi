@@ -115,6 +115,7 @@ function AppContent() {
       {selectedTrainNumber && (
         <TrainDetailModal
           trainNumber={selectedTrainNumber}
+          lang={lang}
           onClose={() => setSelectedTrainNumber(null)}
           onViewMap={handleViewMap}
         />
@@ -123,6 +124,7 @@ function AppContent() {
       {selectedStationCode && (
         <StationDetailModal
           stationCode={selectedStationCode}
+          lang={lang}
           onClose={() => setSelectedStationCode(null)}
           onSelectTrain={(num) => setSelectedTrainNumber(num)}
         />
