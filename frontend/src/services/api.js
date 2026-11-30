@@ -47,8 +47,8 @@ export async function searchTrains(q, page = 1, pageSize = 20) {
 }
 
 export async function getTrainDetail(trainNumber) {
-  const res = await fetch(`${API_BASE}/trains/${trainNumber}`);
-  if (!res.ok) throw new Error('Train not found');
+  const res = await fetch(`${API_BASE}/trains/${encodeURIComponent(String(trainNumber).trim())}`);
+  if (!res.ok) throw await readError(res);
   return res.json();
 }
 
@@ -72,14 +72,14 @@ export async function searchTrainsBetweenStations(fromStation, toStation, page =
 }
 
 export async function getTrainRoute(trainNumber) {
-  const res = await fetch(`${API_BASE}/trains/${trainNumber}/route`);
-  if (!res.ok) throw new Error('Train route not found');
+  const res = await fetch(`${API_BASE}/trains/${encodeURIComponent(String(trainNumber).trim())}/route`);
+  if (!res.ok) throw await readError(res);
   return res.json();
 }
 
 export async function getTrainMapData(trainNumber) {
-  const res = await fetch(`${API_BASE}/trains/${trainNumber}/map`);
-  if (!res.ok) throw new Error('Train map data not found');
+  const res = await fetch(`${API_BASE}/trains/${encodeURIComponent(String(trainNumber).trim())}/map`);
+  if (!res.ok) throw await readError(res);
   return res.json();
 }
 
