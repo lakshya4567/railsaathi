@@ -47,3 +47,23 @@
   background-color:#090909;
 }
 .has-cursor-spotlight .service-card:hover{background-color:#0d0b07}
+
+/* Reliable page-level spotlight: rendered above the black page, below all content/cards. */
+.has-cursor-spotlight body{position:relative;isolation:isolate;background:#000}
+.has-cursor-spotlight body:before{
+  content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+  opacity:0;
+  background:radial-gradient(600px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(245,158,11,.22),transparent 72%);
+  transition:opacity .18s ease;
+}
+.has-cursor-spotlight.spotlight-active body:before{opacity:1}
+.has-cursor-spotlight .commercial-shell{background:transparent!important;position:relative;z-index:1}
+.has-cursor-spotlight .commercial-shell>*{position:relative;z-index:1}
+.has-cursor-spotlight .service-card,
+.has-cursor-spotlight .info-card,
+.has-cursor-spotlight .search-panel,
+.has-cursor-spotlight .trust-strip{background-color:#090909}
+.has-cursor-spotlight .service-card:hover{background-color:#0d0b07}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
+  .has-cursor-spotlight body:before{display:none}
+}
