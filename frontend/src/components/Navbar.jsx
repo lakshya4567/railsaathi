@@ -111,10 +111,10 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
                   <item.icon /> <span>{item.key ? t(item.key) : item.label}</span>
                 </button>
               ))}
-            </div>
               <button type="button" onClick={() => navigate('helplines')} className={`features-sidebar-link ${activeTab === 'helplines' ? 'active' : ''}`}>
                 <PhoneIcon /> <span>{t('nav.helplines')}</span>
               </button>
+            </div>
             <div className="features-sidebar-settings">
               <button type="button" onClick={() => navigate('settings')} className={`features-sidebar-link ${activeTab === 'settings' ? 'active' : ''}`}>
                 <SettingsIcon /> <span>{t('nav.settings')}</span>
