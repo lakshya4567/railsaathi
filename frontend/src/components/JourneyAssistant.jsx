@@ -42,7 +42,7 @@ function TypedText({ text, animate, onDone }) {
 }
 
 export default function JourneyAssistant({
-  lang = 'en', initialQuestion = null, onInitialQuestionUsed, onSelectTrain, onSelectStation, onViewMap, onOpenServices, appContext = null,
+  lang = 'en', initialQuestion = null, onInitialQuestionUsed, onSelectTrain, onSelectStation, onViewMap, onOpenServices, onNavigate, appContext = null,
 }) {
   const t = makeT(lang)
   const [saved] = useState(loadSaved) // read storage once
@@ -106,6 +106,26 @@ export default function JourneyAssistant({
     setInput('')
     setLoading(true)
     setSteps([])
+    const pageIntent = question.match(/(?:open|go to|take me to|navigate to|show me the)\\s+(home|train finder|trains|station directory|stations|network map|map|helplines|settings|live tracking|services)/i)
+    const serviceIntent = question.match(/(?:open|go to|show me)\\s+(pnr finder|food on train|food ordering|fare finder|seat availability)/i)
+    if (pageIntent && onNavigate) {
+      const target = pageIntent[1].toLowerCase()
+      const tabs = { home: 'home', 'train finder': 'trains', trains: 'trains', 'station directory': 'stations', stations: 'stations', 'network map': 'map', map: 'map', helplines: 'helplines', settings: 'settings', 'live tracking': 'live-tracking', services: 'services' }
+      const trainOnMap = target === 'network map' || target === 'map' ? question.match(/\\b(\\d{5})\\b/) : null
+      if (trainOnMap && onViewMap) onViewMap(trainOnMap[1])
+      else onNavigate(tabs[target])
+      setMessages((prev) => [...prev, { role: 'assistant', content: trainOnMap ? `Opening Network Map for train ${trainOnMap[1]}.` : `Opening ${pageIntent[1]}.`, blocks: [] }])
+      setLoading(false)
+      return
+    }
+    if (serviceIntent && onOpenServices) {
+      const service = serviceIntent[1].toLowerCase()
+      const tab = service.includes('pnr') ? 'pnr' : service.includes('food') ? 'food' : service.includes('seat') ? 'seats' : 'fare'
+      onOpenServices(tab)
+      setMessages((prev) => [...prev, { role: 'assistant', content: `Opening ${serviceIntent[1]}.`, blocks: [] }])
+      setLoading(false)
+      return
+    }
     try {
       const data = await streamAssistantMessage(
         question, history, contextRef.current,
