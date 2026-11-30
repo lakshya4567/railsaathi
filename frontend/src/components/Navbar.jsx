@@ -114,6 +114,9 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
               <button type="button" onClick={() => navigate('helplines')} className={`features-sidebar-link ${activeTab === 'helplines' ? 'active' : ''}`}>
                 <PhoneIcon /> <span>{t('nav.helplines')}</span>
               </button>
+              <a href="/commercial/" className="features-sidebar-link" onClick={() => setSidebarOpen(false)}>
+                <span aria-hidden="true">▤</span> <span>Commercial Services</span>
+              </a>
             </div>
             <div className="features-sidebar-settings">
               <button type="button" onClick={() => navigate('settings')} className={`features-sidebar-link ${activeTab === 'settings' ? 'active' : ''}`}>
