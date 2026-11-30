@@ -37,6 +37,25 @@ function AppContent() {
   const [lang, setLangState] = useState(getInitialLang)
   const [assistantQuestion, setAssistantQuestion] = useState(null)
   const [servicesInitial, setServicesInitial] = useState(null)
+  const [pageSearchState, setPageSearchState] = useState(null)
+
+  // Page components publish small, non-sensitive search snapshots here. This state
+  // survives page unmounts so Journey AI can understand what was just explored.
+  useEffect(() => {
+    const receivePageState = (event) => {
+      const detail = event.detail
+      if (!detail || !['trains', 'stations', 'map', 'helplines'].includes(detail.kind)) return
+      setPageSearchState({
+        kind: detail.kind,
+        page: detail.page || detail.kind,
+        query: typeof detail.query === 'string' ? detail.query.slice(0, 100) : '',
+        total: Number.isFinite(detail.total) ? Math.max(0, Math.min(detail.total, 1000000)) : null,
+        results: Array.isArray(detail.results) ? detail.results.slice(0, 8) : [],
+      })
+    }
+    window.addEventListener('railsaathi:page-state', receivePageState)
+    return () => window.removeEventListener('railsaathi:page-state', receivePageState)
+  }, [])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -53,6 +72,7 @@ function AppContent() {
     selected_train: selectedTrainNumber ? String(selectedTrainNumber) : null,
     selected_station: selectedStationCode ? String(selectedStationCode) : null,
     service: activeTab === 'services' ? (servicesInitial?.tab || null) : null,
+    search: pageSearchState,
   }
 
   // Send a typed question (e.g. from the Home search) to the Journey AI tab.
