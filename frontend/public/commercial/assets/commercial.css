@@ -78,3 +78,9 @@ body{position:relative;background:#000}
 }
 .cursor-page-light.is-on{opacity:1}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-page-light{display:none}}
+
+
+/* Keep the spotlight inside the page stacking context, behind content but above the black canvas. */
+.commercial-shell{isolation:isolate;z-index:auto}
+.commercial-shell>.cursor-page-light{position:fixed;inset:0;z-index:0;pointer-events:none}
+.commercial-shell>*:not(.cursor-page-light){position:relative;z-index:1}
