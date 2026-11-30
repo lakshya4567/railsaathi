@@ -21,66 +21,36 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready,.reveal-ready.is-visible{opacity:1;transform:none;transition:none}.service-card,.quick-searches button{transition:none}}
 @media(max-width:560px){.hero-stats{gap:13px;margin-top:25px}.hero-stats strong{font-size:19px}.hero-stats span{font-size:9px}.quick-searches{gap:6px}.quick-searches button{padding:7px 9px}}
 
-
-/* Cursor-following page spotlight (blue) and card spotlight (violet). */
-.has-cursor-spotlight body{position:relative;isolation:isolate}
-.has-cursor-spotlight body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;
-  background:radial-gradient(520px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(245,158,11,.105),transparent 72%);
-  transition:opacity .28s ease}
-.has-cursor-spotlight.spotlight-active body:before{opacity:1}
-.commercial-shell>*{position:relative;z-index:1}
-.pointer-glow:before{background:radial-gradient(250px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(167,139,250,.18),transparent 72%)}
-@media(hover:none),(pointer:coarse){.has-cursor-spotlight body:before{display:none}}
-@media(prefers-reduced-motion:reduce){.has-cursor-spotlight body:before{display:none}}
-
-/* Keep the page spotlight in the page background, underneath every card. */
-.has-cursor-spotlight body:before{content:none}
-.has-cursor-spotlight .commercial-shell{
-  background-color:#000;
-  background-image:radial-gradient(520px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(245,158,11,.105),transparent 72%);
-  background-attachment:fixed;
+/* Unified cursor spotlight and predictable stacking */
+body{
+  position:relative;
+  isolation:isolate;
+  background:#000;
 }
-.has-cursor-spotlight .service-card,
-.has-cursor-spotlight .info-card,
-.has-cursor-spotlight .search-panel,
-.has-cursor-spotlight .trust-strip{
-  background-color:#090909;
-}
-.has-cursor-spotlight .service-card:hover{background-color:#0d0b07}
-
-/* Reliable page-level spotlight: rendered above the black page, below all content/cards. */
-.has-cursor-spotlight body{position:relative;isolation:isolate;background:#000}
-.has-cursor-spotlight body:before{
-  content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
   opacity:0;
-  background:radial-gradient(600px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(245,158,11,.22),transparent 72%);
+  background:radial-gradient(
+    520px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),
+    rgba(245,158,11,.22),
+    transparent 72%
+  );
   transition:opacity .18s ease;
 }
-.has-cursor-spotlight.spotlight-active body:before{opacity:1}
-.has-cursor-spotlight .commercial-shell{background:transparent!important;position:relative;z-index:1}
-.has-cursor-spotlight .commercial-shell>*{position:relative;z-index:1}
-.has-cursor-spotlight .service-card,
-.has-cursor-spotlight .info-card,
-.has-cursor-spotlight .search-panel,
-.has-cursor-spotlight .trust-strip{background-color:#090909}
-.has-cursor-spotlight .service-card:hover{background-color:#0d0b07}
+body.spotlight-active::before{opacity:1}
+.commercial-shell{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+  background:transparent!important;
+}
+/* Cards remain opaque so the page spotlight appears only in the spaces around them. */
+.service-card,.info-card,.search-panel,.trust-strip{background-color:#090909}
+.service-card:hover{background-color:#0d0b07}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
-  .has-cursor-spotlight body:before{display:none}
+  body::before{display:none}
 }
-
-/* Final spotlight layer: dedicated fixed overlay, outside opaque cards. */
-body{position:relative;background:#000}
-.commercial-shell{position:relative;z-index:2;background:transparent!important}
-.cursor-page-light{
- position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
- background:radial-gradient(circle 420px at var(--light-x,50%) var(--light-y,50%),rgba(245,158,11,.24),rgba(245,158,11,.09) 38%,transparent 74%);
- transition:opacity .2s ease;
-}
-.cursor-page-light.is-on{opacity:1}
-@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-page-light{display:none}}
-
-
-/* Keep the spotlight inside the page stacking context, behind content but above the black canvas. */
-.commercial-shell{isolation:isolate;z-index:auto}
-.commercial-shell>.cursor-page-light{position:fixed;inset:0;z-index:0;pointer-events:none}
-.commercial-shell>*:not(.cursor-page-light){position:relative;z-index:1}
