@@ -130,12 +130,35 @@ def search_trains_between_stations(
 
 
 @router.get("/{train_number}")
+def _ensure_overall_distance(doc: dict) -> dict:
+    """Use the final cumulative route distance when the imported summary is missing/zero."""
+    if not isinstance(doc, dict):
+        return doc
+    try:
+        current = float(doc.get("overallDistanceKm") or 0)
+    except (TypeError, ValueError):
+        current = 0
+    if current > 0:
+        return doc
+
+    route = doc.get("completeOrderedRoute") or []
+    for stop in reversed(route):
+        try:
+            distance = float(stop.get("distance"))
+        except (AttributeError, TypeError, ValueError):
+            continue
+        if distance > 0:
+            doc["overallDistanceKm"] = distance
+            break
+    return doc
+
+
 def get_train(train_number: str):
     db = get_db()
     doc = db["trains"].find_one({"trainNumber": train_number}, {"_id": 0})
     if not doc:
         raise HTTPException(status_code=404, detail=f"Train {train_number} not found")
-    return doc
+    return _ensure_overall_distance(doc)
 
 
 @router.get("/{train_number}/route")
@@ -149,7 +172,7 @@ def get_train_route(train_number: str):
     )
     if not doc:
         raise HTTPException(status_code=404, detail=f"Train {train_number} not found")
-    return doc
+    return _ensure_overall_distance(doc)
 
 
 @router.get("/{train_number}/map")
