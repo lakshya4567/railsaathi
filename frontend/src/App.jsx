@@ -9,6 +9,7 @@ import JourneyAIWidget from './components/JourneyAIWidget'
 import Services from './components/Services'
 import LiveTracking from './components/LiveTracking'
 import Settings from './components/Settings'
+import Helplines from './components/Helplines'
 import TrainDetailModal from './components/TrainDetailModal'
 import StationDetailModal from './components/StationDetailModal'
 import { TrainIcon } from './components/Icons'
@@ -102,6 +103,7 @@ function AppContent() {
           <Services lang={lang} initial={servicesInitial} onAskAI={handleAskAI} />
         )}
         {activeTab === 'live-tracking' && <LiveTracking lang={lang} />}
+        {activeTab === 'helplines' && <Helplines lang={lang} />}
         {activeTab === 'settings' && <Settings theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />}
       </main>
 
