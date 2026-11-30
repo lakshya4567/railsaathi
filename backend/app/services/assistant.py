@@ -247,7 +247,7 @@ def sanitize_app_context(raw: Any) -> dict:
             if value:
                 ticket[key] = value
         date_value = saved_ticket.get("journey_date")
-        if isinstance(date_value, str) and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", date_value):
+        if isinstance(date_value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_value):
             ticket["journey_date"] = date_value
         if ticket.get("train") and ticket.get("from_station") and ticket.get("to_station"):
             out["saved_ticket"] = ticket
