@@ -15,36 +15,9 @@
 .reveal-ready{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--reveal-delay,0ms)}
 .reveal-ready.is-visible{opacity:1;transform:translateY(0)}
 .pointer-glow{position:relative;isolation:isolate;overflow:hidden}
-.pointer-glow:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(245,158,11,.105),transparent 72%);transition:opacity .22s ease}
+.pointer-glow:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(240px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(245,158,11,.24),transparent 72%);transition:opacity .22s ease}
 .pointer-glow:hover:before{opacity:1}.pointer-glow>*{position:relative;z-index:1}
 @media(hover:none){.pointer-glow:before{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready,.reveal-ready.is-visible{opacity:1;transform:none;transition:none}.service-card,.quick-searches button{transition:none}}
 @media(max-width:560px){.hero-stats{gap:13px;margin-top:25px}.hero-stats strong{font-size:19px}.hero-stats span{font-size:9px}.quick-searches{gap:6px}.quick-searches button{padding:7px 9px}}
 
-/* Single full-viewport amber spotlight, rendered above every page layer */
-body{
-  position:relative;
-  isolation:isolate;
-  background:#000;
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  pointer-events:none;
-  opacity:0;
-  background:radial-gradient(
-    520px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),
-    rgba(245,158,11,.25),
-    rgba(245,158,11,.08) 38%,
-    transparent 74%
-  );
-  transition:opacity .18s ease;
-}
-body.spotlight-active::before{opacity:1}
-/* Use only the page-wide light; remove the separate card-only light. */
-.pointer-glow::before{display:none!important}
-@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
-  body::before{display:none}
-}
