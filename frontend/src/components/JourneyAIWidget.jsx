@@ -98,6 +98,8 @@ export default function JourneyAIWidget({
     const nav = navigationIntent(question)
     const helplineSearch = question.match(/(?:search|find|look\s*up)\s+(?:the\s+)?helplines?\s+(?:for\s+)?(.+)/i)
       || question.match(/(?:find|search)\s+(?:a\s+)?helpline\s+(?:number\s+)?for\s+(.+)/i)
+    const stationSearch = question.match(/(?:search|find|look\s*up)\s+(?:for\s+)?stations?\s+(?:named|called|for)?\s*(.+)/i)
+      || question.match(/(?:find|search)\s+station\s+(.+)/i)
     const routeSearch = question.match(/(?:find|show|search)\s+(?:me\s+)?trains?\s+from\s+(.+?)\s+to\s+(.+?)(?:[?.!]|$)/i)
     // A route-on-map request from the Everywhere widget should open the actual
     // Network Map page. The full Journey AI tab keeps its in-chat map behaviour.
@@ -129,6 +131,21 @@ export default function JourneyAIWidget({
     setMessages((current) => [...current, { role: 'user', text: question }])
     setBusy(true)
     setSteps([])
+
+    if (stationSearch) {
+      const stationQuery = stationSearch[1].replace(/[?.!]+$/, '').trim()
+      setSteps([{ text: 'Opening Station Directory and searching stations', state: 'active' }])
+      onNavigate('stations')
+      await wait(300)
+      if (requestId.current !== id) return
+      window.dispatchEvent(new CustomEvent('railsaathi:assistant-action', {
+        detail: { type: 'station-search', query: stationQuery }
+      }))
+      setSteps([{ text: 'Opened Station Directory and applied your search.', state: 'done' }])
+      setMessages((current) => [...current, { role: 'assistant', text: 'I opened Station Directory and searched for ' + stationQuery + '.', blocks: [] }])
+      setBusy(false)
+      return
+    }
 
     if (helplineSearch) {
       setSteps([{ text: 'Opening Helplines and searching the directory', state: 'active' }])
