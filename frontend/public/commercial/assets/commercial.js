@@ -1,29 +1,29 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Page-wide cursor spotlight: a fixed, non-interactive light follows the pointer.
+  // Dedicated fixed overlay guarantees the amber light is visible on the page,
+  // while the opaque service/info cards stay above it.
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.documentElement.classList.add('has-cursor-spotlight');
+    const pageLight = document.createElement('div');
+    pageLight.className = 'cursor-page-light';
+    pageLight.setAttribute('aria-hidden', 'true');
+    document.body.prepend(pageLight);
     let frame = 0;
-    let latestX = 0;
-    let latestY = 0;
+    let x = 0;
+    let y = 0;
     document.addEventListener('pointermove', event => {
-      latestX = event.clientX;
-      latestY = event.clientY;
-      document.documentElement.classList.add('spotlight-active');
+      x = event.clientX;
+      y = event.clientY;
       if (frame) return;
       frame = requestAnimationFrame(() => {
-        document.documentElement.style.setProperty('--spotlight-x', `${latestX}px`);
-        document.documentElement.style.setProperty('--spotlight-y', `${latestY}px`);
+        pageLight.style.setProperty('--light-x', `${x}px`);
+        pageLight.style.setProperty('--light-y', `${y}px`);
+        pageLight.classList.add('is-on');
         frame = 0;
       });
     }, { passive: true });
-    document.addEventListener('pointerleave', () => {
-      document.documentElement.classList.remove('spotlight-active');
-    });
-    document.addEventListener('pointermove', () => {
-      document.documentElement.classList.add('spotlight-active');
-    }, { passive: true });
+    document.addEventListener('pointerleave', () => pageLight.classList.remove('is-on'));
+    document.addEventListener('pointerenter', () => pageLight.classList.add('is-on'));
   }
 
   // 1) Reveal content gently as it enters the viewport.
