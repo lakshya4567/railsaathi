@@ -7,7 +7,8 @@
     const pageLight = document.createElement('div');
     pageLight.className = 'cursor-page-light';
     pageLight.setAttribute('aria-hidden', 'true');
-    document.body.prepend(pageLight);
+    const shell = document.querySelector('.commercial-shell');
+    (shell || document.body).prepend(pageLight);
     let frame = 0;
     let x = 0;
     let y = 0;
