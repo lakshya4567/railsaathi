@@ -129,7 +129,6 @@ def search_trains_between_stations(
     }
 
 
-@router.get("/{train_number}")
 def _ensure_overall_distance(doc: dict) -> dict:
     """Use the final cumulative route distance when the imported summary is missing/zero."""
     if not isinstance(doc, dict):
@@ -153,6 +152,7 @@ def _ensure_overall_distance(doc: dict) -> dict:
     return doc
 
 
+@router.get("/{train_number}")
 def get_train(train_number: str):
     db = get_db()
     doc = db["trains"].find_one({"trainNumber": train_number}, {"_id": 0})
