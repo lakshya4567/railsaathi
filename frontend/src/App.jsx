@@ -48,6 +48,12 @@ function AppContent() {
 
   const setLang = (l) => { setLangState(l); saveLang(l); document.documentElement.setAttribute('lang', l) }
   const t = makeT(lang)
+  const appContext = {
+    page: activeTab,
+    selected_train: selectedTrainNumber ? String(selectedTrainNumber) : null,
+    selected_station: selectedStationCode ? String(selectedStationCode) : null,
+    service: activeTab === 'services' ? (servicesInitial?.tab || null) : null,
+  }
 
   // Send a typed question (e.g. from the Home search) to the Journey AI tab.
   const handleAskAI = (text) => { setAssistantQuestion(text); setActiveTab('assistant') }
@@ -97,6 +103,7 @@ function AppContent() {
             onSelectStation={(code) => setSelectedStationCode(code)}
             onViewMap={handleViewMap}
             onOpenServices={handleOpenServices}
+            appContext={appContext}
           />
         )}
         {activeTab === 'services' && (
@@ -115,6 +122,7 @@ function AppContent() {
         onSelectStation={setSelectedStationCode}
         onViewMap={handleViewMap}
         lang={lang}
+        appContext={appContext}
       />
 
       {/* Modals */}
