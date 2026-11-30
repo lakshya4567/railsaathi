@@ -15,6 +15,7 @@ import StationDetailModal from './components/StationDetailModal'
 import { TrainIcon } from './components/Icons'
 import { getInitialLang, saveLang } from './utils/i18n'
 import { AccountProvider } from './context/AccountContext'
+import { TicketProvider, useRailSaathiTicket } from './context/TicketContext'
 import { makeT } from './utils/i18n'
 
 // Dark is the default appearance. A passenger's saved choice (via the theme button) still wins.
@@ -36,6 +37,7 @@ function getInitialTheme() {
 }
 
 function AppContent() {
+  const { ticket } = useRailSaathiTicket()
   const [activeTab, setActiveTab] = useState('home')
   const [theme, setTheme] = useState(getInitialTheme)
   const [selectedTrainNumber, setSelectedTrainNumber] = useState(null)
@@ -122,6 +124,15 @@ function AppContent() {
 
   const setLang = (l) => { setLangState(l); saveLang(l); document.documentElement.setAttribute('lang', l) }
   const t = makeT(lang)
+  useEffect(() => {
+    const onTicketSaved = () => {
+      setAssistantQuestion('Please use my saved ticket details to help with my journey.')
+      setActiveTab('assistant')
+    }
+    window.addEventListener('railsaathi:ticket-saved', onTicketSaved)
+    return () => window.removeEventListener('railsaathi:ticket-saved', onTicketSaved)
+  }, [])
+
   const appContext = {
     page: activeTab,
     selected_train: (selectedTrainNumber || mapSelectedTrainNumber) ? String(selectedTrainNumber || mapSelectedTrainNumber) : null,
@@ -129,6 +140,7 @@ function AppContent() {
     service: activeTab === 'services' ? (servicesInitial?.tab || null) : null,
     search: pageSearchState,
     search_history: searchHistory.slice(0, 20),
+    saved_ticket: ticket,
   }
 
   // Send a typed question (e.g. from the Home search) to the Journey AI tab.
@@ -237,5 +249,5 @@ function AppContent() {
 
 
 export default function App() {
-  return <AccountProvider><AppContent /></AccountProvider>
+  return <AccountProvider><TicketProvider><AppContent /></TicketProvider></AccountProvider>
 }
