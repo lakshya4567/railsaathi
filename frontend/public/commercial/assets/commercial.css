@@ -32,3 +32,18 @@
 .pointer-glow:before{background:radial-gradient(250px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(167,139,250,.18),transparent 72%)}
 @media(hover:none),(pointer:coarse){.has-cursor-spotlight body:before{display:none}}
 @media(prefers-reduced-motion:reduce){.has-cursor-spotlight body:before{display:none}}
+
+/* Keep the page spotlight in the page background, underneath every card. */
+.has-cursor-spotlight body:before{content:none}
+.has-cursor-spotlight .commercial-shell{
+  background-color:#000;
+  background-image:radial-gradient(520px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),rgba(245,158,11,.105),transparent 72%);
+  background-attachment:fixed;
+}
+.has-cursor-spotlight .service-card,
+.has-cursor-spotlight .info-card,
+.has-cursor-spotlight .search-panel,
+.has-cursor-spotlight .trust-strip{
+  background-color:#090909;
+}
+.has-cursor-spotlight .service-card:hover{background-color:#0d0b07}
