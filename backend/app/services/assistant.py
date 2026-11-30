@@ -211,12 +211,45 @@ def sanitize_preferences(raw: Any) -> dict:
     return out
 
 
-def build_system_prompt(ctx: dict, now_ist: datetime, language: str = "en", prefs: dict | None = None) -> str:
+def sanitize_app_context(raw: Any) -> dict:
+    """Keep a tiny, strictly allow-listed snapshot of the visible app state."""
+    allowed_pages = {"home", "trains", "stations", "map", "assistant", "services", "live-tracking", "helplines", "settings"}
+    out = {"page": None, "selected_train": None, "selected_station": None, "service": None}
+    if not isinstance(raw, dict):
+        return out
+    page = raw.get("page")
+    if isinstance(page, str) and page in allowed_pages:
+        out["page"] = page
+    train = raw.get("selected_train")
+    if isinstance(train, str) and _TRAIN_NO.fullmatch(train):
+        out["selected_train"] = train
+    station = raw.get("selected_station")
+    if isinstance(station, str) and _CODE.fullmatch(station):
+        out["selected_station"] = station.upper()
+    service = raw.get("service")
+    if isinstance(service, str) and service in {"pnr", "food", "fare", "seats"}:
+        out["service"] = service
+    return out
+
+
+def build_system_prompt(ctx: dict, now_ist: datetime, language: str = "en", prefs: dict | None = None,
+                        app_context: dict | None = None) -> str:
     today = now_ist.strftime("%A, %d %B %Y, %H:%M") + " IST"
     extra = ""
     if language == "hi":
         extra += ("\nLANGUAGE: The user chose Hindi. Reply in Hindi (Devanagari script) unless they write in another language. "
                   "Keep train names, station names and codes exactly as returned by the database.\n")
+    app_state = app_context or {}
+    page = app_state.get("page")
+    if page:
+        extra += (f"\nCURRENT RAILSAATHI APP VIEW (validated browser state): page={page}. "
+                  "Use this only to understand where the user is working; do not claim to have changed the page unless a UI action confirms it.\n")
+    if app_state.get("selected_train"):
+        extra += f"Selected train in the app: {app_state['selected_train']}.\n"
+    if app_state.get("selected_station"):
+        extra += f"Selected station in the app: {app_state['selected_station']}.\n"
+    if app_state.get("service"):
+        extra += f"Currently selected service: {app_state['service']}.\n"
     hs = (prefs or {}).get("home_station")
     if hs:
         extra += (f"\nUSER PREFERENCE (data): saved home station is {hs['code']} {hs.get('name') or ''}. "
@@ -618,7 +651,7 @@ def _reply_text(parts: list[dict]) -> str:
 
 def chat(message: Any, history: Any, context: Any, *, provider, db=None, now: datetime | None = None,
          run_tool: Callable = tl.run_tool, language: str = "en", preferences: Any = None,
-         on_event: Callable | None = None) -> dict:
+         app_context: Any = None, on_event: Callable | None = None) -> dict:
     """Run one assistant turn. Raises AssistantInputError, AIProviderError or
     railway_tools.DatabaseUnavailable; everything else is handled here."""
     if not isinstance(message, str) or not message.strip():
@@ -632,7 +665,8 @@ def chat(message: Any, history: Any, context: Any, *, provider, db=None, now: da
     hist = sanitize_history(history)
     language = "hi" if language == "hi" else "en"
     prefs = sanitize_preferences(preferences)
-    system = build_system_prompt(ctx, now_ist, language, prefs)
+    app_state = sanitize_app_context(app_context)
+    system = build_system_prompt(ctx, now_ist, language, prefs, app_state)
     if hist and hist[-1]["role"] == "user":      # never send two user turns in a row
         hist[-1]["parts"][0]["text"] += "\n" + message
         contents: list[dict] = hist
