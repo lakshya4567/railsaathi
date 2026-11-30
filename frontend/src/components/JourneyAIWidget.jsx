@@ -10,6 +10,8 @@ const PAGE_ALIASES = [
   { words: ['network map', 'national map', 'map page'], tab: 'map', label: 'Network Map' },
   { words: ['journey ai page', 'full journey ai'], tab: 'assistant', label: 'Journey AI' },
   { words: ['live tracking', 'train tracking'], tab: 'live-tracking', label: 'Live Tracking' },
+  { words: ['helplines', 'help line', 'railway helpline', 'emergency numbers'], tab: 'helplines', label: 'Helplines' },
+  { words: ['settings', 'app settings', 'preferences'], tab: 'settings', label: 'Settings' },
   { words: ['pnr finder', 'pnr status'], service: 'pnr', label: 'PNR Finder' },
   { words: ['food on train', 'food ordering'], service: 'food', label: 'Food on Train' },
   { words: ['fare finder', 'seat availability'], service: 'fare', label: 'Fare & Seat Finder' },
