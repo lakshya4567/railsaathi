@@ -152,6 +152,7 @@ function chatBody(message, history, context, extras = {}) {
     message, history, context,
     language: extras.language === 'hi' ? 'hi' : 'en',
     preferences: extras.preferences || null,
+    app_context: extras.appContext || null,
   })
 }
 
