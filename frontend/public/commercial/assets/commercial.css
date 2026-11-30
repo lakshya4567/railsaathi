@@ -21,7 +21,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal-ready,.reveal-ready.is-visible{opacity:1;transform:none;transition:none}.service-card,.quick-searches button{transition:none}}
 @media(max-width:560px){.hero-stats{gap:13px;margin-top:25px}.hero-stats strong{font-size:19px}.hero-stats span{font-size:9px}.quick-searches{gap:6px}.quick-searches button{padding:7px 9px}}
 
-/* Unified cursor spotlight and predictable stacking */
+/* Single full-viewport amber spotlight, rendered above every page layer */
 body{
   position:relative;
   isolation:isolate;
@@ -31,26 +31,20 @@ body::before{
   content:"";
   position:fixed;
   inset:0;
-  z-index:0;
+  z-index:99999;
   pointer-events:none;
   opacity:0;
   background:radial-gradient(
     520px circle at var(--spotlight-x,50%) var(--spotlight-y,50%),
-    rgba(245,158,11,.22),
-    transparent 72%
+    rgba(245,158,11,.25),
+    rgba(245,158,11,.08) 38%,
+    transparent 74%
   );
   transition:opacity .18s ease;
 }
 body.spotlight-active::before{opacity:1}
-.commercial-shell{
-  position:relative;
-  z-index:1;
-  min-height:100vh;
-  background:transparent!important;
-}
-/* Cards remain opaque so the page spotlight appears only in the spaces around them. */
-.service-card,.info-card,.search-panel,.trust-strip{background-color:#090909}
-.service-card:hover{background-color:#0d0b07}
+/* Use only the page-wide light; remove the separate card-only light. */
+.pointer-glow::before{display:none!important}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
   body::before{display:none}
 }
