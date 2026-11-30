@@ -82,7 +82,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap, lang
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--c-text-main)]">{train.trainName}</h2>
             <p className="text-sm text-[var(--c-text-muted)] font-medium">
-              {train.source?.name} ({train.source?.code}) → {train.destination?.name} ({train.destination?.code}) • <span className="text-amber-500 font-bold">{(Number(train.overallDistanceKm) > 0 ? Number(train.overallDistanceKm) : Number([...((train.completeOrderedRoute || [])).].reverse().find(stop => Number(stop.distance) > 0)?.distance || 0)) || '—'} km</span>
+              {train.source?.name} ({train.source?.code}) → {train.destination?.name} ({train.destination?.code}) • <span className="text-amber-500 font-bold">{(Number(train.overallDistanceKm) > 0 ? Number(train.overallDistanceKm) : Number((train.completeOrderedRoute || []).slice().reverse().find(stop => Number(stop.distance) > 0)?.distance || 0)) || '—'} km</span>
             </p>
           </div>
           <button
