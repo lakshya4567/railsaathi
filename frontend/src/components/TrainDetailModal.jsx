@@ -21,7 +21,7 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap, lang
         const data = await getTrainDetail(trainNumber)
         setTrain(data)
       } catch (err) {
-        setError(t('modal.loadingTrain'))
+        setError(err?.message || t('modal.trainMissing'))
       } finally {
         setLoading(false)
       }
