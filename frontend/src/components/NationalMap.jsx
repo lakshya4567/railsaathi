@@ -74,7 +74,7 @@ function OverlayMap({ overlay }) {
 
 // `embedded` (optional) renders just the map + route summary, for use inside the journey assistant.
 // `overlay` (optional) renders markers only (see OverlayMap) instead of loading a train route.
-export default function NationalMap({ initialTrainNumber, embedded = false, overlay = null, lang = 'en' }) {
+export default function NationalMap({ initialTrainNumber, embedded = false, overlay = null, lang = 'en', onSelectTrain }) {
   const t = makeT(lang)
   const [query, setQuery] = useState('')
   const [suggestions, setSuggestions] = useState([])
@@ -112,6 +112,11 @@ export default function NationalMap({ initialTrainNumber, embedded = false, over
       setMapData(data)
       setSelectedTrain(trainNumber)
       setQuery(data.trainName)
+      onSelectTrain?.(String(trainNumber))
+      window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+        kind: 'trains', page: 'map', query: String(trainNumber), total: 1,
+        results: [{ trainNumber: String(trainNumber), trainName: data.trainName || data.train?.trainName || '' }],
+      } }))
     } catch (err) {
       setError(t('map.failed'))
     } finally {
