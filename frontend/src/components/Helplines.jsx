@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { makeT } from '../utils/i18n'
 import { PhoneIcon, SearchIcon, ExternalLinkIcon } from './Icons'
 
@@ -31,6 +31,19 @@ export default function Helplines({ lang = 'en' }) {
   const [category, setCategory] = useState('all')
   const [sortBy, setSortBy] = useState('category')
   const [direction, setDirection] = useState('asc')
+
+  useEffect(() => {
+    const handleAssistantAction = (event) => {
+      const action = event.detail
+      if (action?.type !== 'helpline-search' || typeof action.query !== 'string') return
+      setQuery(action.query.slice(0, 100))
+      setCategory('all')
+      setSortBy('category')
+      setDirection('asc')
+    }
+    window.addEventListener('railsaathi:assistant-action', handleAssistantAction)
+    return () => window.removeEventListener('railsaathi:assistant-action', handleAssistantAction)
+  }, [])
 
   const categoryLabels = {
     railway: t('helplines.categoryRailway'),
