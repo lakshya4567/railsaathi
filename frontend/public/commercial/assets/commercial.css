@@ -67,3 +67,14 @@
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
   .has-cursor-spotlight body:before{display:none}
 }
+
+/* Final spotlight layer: dedicated fixed overlay, outside opaque cards. */
+body{position:relative;background:#000}
+.commercial-shell{position:relative;z-index:2;background:transparent!important}
+.cursor-page-light{
+ position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
+ background:radial-gradient(circle 420px at var(--light-x,50%) var(--light-y,50%),rgba(245,158,11,.24),rgba(245,158,11,.09) 38%,transparent 74%);
+ transition:opacity .2s ease;
+}
+.cursor-page-light.is-on{opacity:1}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-page-light{display:none}}
