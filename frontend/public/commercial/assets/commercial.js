@@ -10,6 +10,7 @@
     document.addEventListener('pointermove', event => {
       latestX = event.clientX;
       latestY = event.clientY;
+      document.documentElement.classList.add('spotlight-active');
       if (frame) return;
       frame = requestAnimationFrame(() => {
         document.documentElement.style.setProperty('--spotlight-x', `${latestX}px`);
