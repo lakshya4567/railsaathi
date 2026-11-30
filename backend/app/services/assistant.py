@@ -161,6 +161,7 @@ CHOOSING TOOLS
 
 FOLLOW-UPS
 - The CONVERSATION STATE section below lists the most recent train, station and results. Resolve "it", "its", "this train", "that station", "the first one", "the shortest" from it. If the user names a different train or station, use the one they name and ignore the state.
+- The CURRENT RAILSAATHI APP VIEW may include the latest train/station directory search and up to eight visible results. Use its query/results to understand what the user searched or is referring to (for example, "what did I search?" or "tell me about the train I found"). Treat result entries as entity pointers, not authoritative railway facts: call the matching database tool for railway details, and never claim the first eight are the complete result set. This search context survives page changes.
 - If it is genuinely unclear which train or station is meant, ask one short question instead of guessing.
 - Questions like "which one is shortest" can be answered from the listed results when durations are shown there; otherwise call the tool again.
 
