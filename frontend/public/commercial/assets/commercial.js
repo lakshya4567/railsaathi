@@ -1,30 +1,29 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Dedicated fixed overlay guarantees the amber light is visible on the page,
-  // while the opaque service/info cards stay above it.
+  // One page-level spotlight: CSS paints it behind the transparent page shell.
+  // Opaque cards naturally mask it; no injected overlay or competing z-index layer.
   if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const pageLight = document.createElement('div');
-    pageLight.className = 'cursor-page-light';
-    pageLight.setAttribute('aria-hidden', 'true');
-    const shell = document.querySelector('.commercial-shell');
-    (shell || document.body).prepend(pageLight);
     let frame = 0;
     let x = 0;
     let y = 0;
-    document.addEventListener('pointermove', event => {
+    window.addEventListener('pointermove', event => {
       x = event.clientX;
       y = event.clientY;
       if (frame) return;
       frame = requestAnimationFrame(() => {
-        pageLight.style.setProperty('--light-x', `${x}px`);
-        pageLight.style.setProperty('--light-y', `${y}px`);
-        pageLight.classList.add('is-on');
+        document.body.style.setProperty('--spotlight-x', `${x}px`);
+        document.body.style.setProperty('--spotlight-y', `${y}px`);
+        document.body.classList.add('spotlight-active');
         frame = 0;
       });
     }, { passive: true });
-    document.addEventListener('pointerleave', () => pageLight.classList.remove('is-on'));
-    document.addEventListener('pointerenter', () => pageLight.classList.add('is-on'));
+    window.addEventListener('pointerout', event => {
+      if (!event.relatedTarget) document.body.classList.remove('spotlight-active');
+    });
+    window.addEventListener('pointerover', () => {
+      document.body.classList.add('spotlight-active');
+    });
   }
 
   // 1) Reveal content gently as it enters the viewport.
