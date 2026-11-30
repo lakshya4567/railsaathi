@@ -103,6 +103,7 @@ function AppContent() {
             onSelectStation={(code) => setSelectedStationCode(code)}
             onViewMap={handleViewMap}
             onOpenServices={handleOpenServices}
+            onNavigate={setActiveTab}
             appContext={appContext}
           />
         )}
