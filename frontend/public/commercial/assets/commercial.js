@@ -1,31 +1,6 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // One page-level spotlight: CSS paints it behind the transparent page shell.
-  // Opaque cards naturally mask it; no injected overlay or competing z-index layer.
-  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    window.addEventListener('pointermove', event => {
-      x = event.clientX;
-      y = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        document.body.style.setProperty('--spotlight-x', `${x}px`);
-        document.body.style.setProperty('--spotlight-y', `${y}px`);
-        document.body.classList.add('spotlight-active');
-        frame = 0;
-      });
-    }, { passive: true });
-    window.addEventListener('pointerout', event => {
-      if (!event.relatedTarget) document.body.classList.remove('spotlight-active');
-    });
-    window.addEventListener('pointerover', () => {
-      document.body.classList.add('spotlight-active');
-    });
-  }
-
   // 1) Reveal content gently as it enters the viewport.
   const revealTargets = document.querySelectorAll(
     '.service-card, .content-section, .info-card, .trust-strip, .search-panel'
