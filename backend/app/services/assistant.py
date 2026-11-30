@@ -219,7 +219,7 @@ def sanitize_app_context(raw: Any) -> dict:
     """Keep a small, strictly allow-listed snapshot of visible, non-sensitive app state."""
     allowed_pages = {"home", "trains", "stations", "map", "assistant", "services", "live-tracking", "helplines", "settings"}
     out = {"page": None, "selected_train": None, "selected_station": None, "service": None,
-           "search": None}
+           "search": None, "saved_ticket": None}
     if not isinstance(raw, dict):
         return out
     page = raw.get("page")
@@ -235,8 +235,23 @@ def sanitize_app_context(raw: Any) -> dict:
     if isinstance(service, str) and service in {"pnr", "food", "fare", "seats"}:
         out["service"] = service
 
-    # Only train/station directory snapshots are accepted. PNR forms, ticket
-    # details, account data and arbitrary page text are deliberately excluded.
+    # A small allow-list of user-entered journey fields is accepted for the
+    # locally saved ticket. PNRs, passenger names, account data and arbitrary
+    # page text remain excluded.
+    saved_ticket = raw.get("saved_ticket")
+    if isinstance(saved_ticket, dict):
+        ticket = {}
+        for key, limit in (("train", 100), ("from_station", 80), ("to_station", 80),
+                           ("coach", 24), ("seat", 32)):
+            value = _clean(saved_ticket.get(key), limit)
+            if value:
+                ticket[key] = value
+        date_value = saved_ticket.get("journey_date")
+        if isinstance(date_value, str) and re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", date_value):
+            ticket["journey_date"] = date_value
+        if ticket.get("train") and ticket.get("from_station") and ticket.get("to_station"):
+            out["saved_ticket"] = ticket
+
     search = raw.get("search")
     if isinstance(search, dict) and search.get("kind") in {"trains", "stations"}:
         kind = search["kind"]
