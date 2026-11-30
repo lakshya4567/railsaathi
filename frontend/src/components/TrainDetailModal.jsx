@@ -162,7 +162,6 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap, lang
                       <th className="p-4">{t('modal.arrival')}</th>
                       <th className="p-4">{t('modal.departure')}</th>
                       <th className="p-4">{t('modal.day')}</th>
-                      <th className="p-4 text-right">{t('modal.distance')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--c-slate-border)]">
@@ -174,9 +173,6 @@ export default function TrainDetailModal({ trainNumber, onClose, onViewMap, lang
                         <td className="p-4 font-mono text-[var(--c-text-muted)]">{stop.arrivalTime || t('modal.starts')}</td>
                         <td className="p-4 font-mono text-[var(--c-text-muted)]">{stop.departureTime || 'Terminates'}</td>
                         <td className="p-4 text-[var(--c-text-muted)] font-medium">Day {stop.journeyDay}</td>
-                        <td className="p-4 text-right font-mono text-[var(--c-text-muted)]">
-                          {Number.isFinite(Number(stop.distance)) && (Number(stop.distance) > 0 || Number(stop.sequence) === 1) ? `${stop.distance} km` : '—'}
-                        </td>
                       </tr>
                     ))}
                   </tbody>
