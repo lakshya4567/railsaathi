@@ -107,7 +107,19 @@ export default function JourneyAssistant({
     setLoading(true)
     setSteps([])
     const pageIntent = question.match(/(?:open|go to|take me to|navigate to|show me the)\s+(home|train finder|trains|station directory|stations|network map|map|helplines|settings|live tracking|services)/i)
+    const stationSearch = question.match(/(?:search|find|look\s*up)\s+(?:for\s+)?stations?\s+(?:named|called|for)?\s*(.+)/i)
+      || question.match(/(?:find|search)\s+station\s+(.+)/i)
     const serviceIntent = question.match(/(?:open|go to|show me)\s+(pnr finder|food on train|food ordering|fare finder|seat availability)/i)
+    if (stationSearch && onNavigate) {
+      const stationQuery = stationSearch[1].replace(/[?.!]+$/, '').trim()
+      onNavigate('stations')
+      window.setTimeout(() => window.dispatchEvent(new CustomEvent('railsaathi:assistant-action', {
+        detail: { type: 'station-search', query: stationQuery }
+      })), 300)
+      setMessages((prev) => [...prev, { role: 'assistant', content: `Opening Station Directory and searching for ${stationQuery}.`, blocks: [] }])
+      setLoading(false)
+      return
+    }
     if (pageIntent && onNavigate) {
       const target = pageIntent[1].toLowerCase()
       const tabs = { home: 'home', 'train finder': 'trains', trains: 'trains', 'station directory': 'stations', stations: 'stations', 'network map': 'map', map: 'map', helplines: 'helplines', settings: 'settings', 'live tracking': 'live-tracking', services: 'services' }
