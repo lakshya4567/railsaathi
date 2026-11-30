@@ -32,6 +32,7 @@ function AppContent() {
   const [activeTab, setActiveTab] = useState('home')
   const [theme, setTheme] = useState(getInitialTheme)
   const [selectedTrainNumber, setSelectedTrainNumber] = useState(null)
+  const [mapSelectedTrainNumber, setMapSelectedTrainNumber] = useState(null)
   const [selectedStationCode, setSelectedStationCode] = useState(null)
   const [mapInitialTrain, setMapInitialTrain] = useState(null)
   const [lang, setLangState] = useState(getInitialLang)
@@ -69,7 +70,7 @@ function AppContent() {
   const t = makeT(lang)
   const appContext = {
     page: activeTab,
-    selected_train: selectedTrainNumber ? String(selectedTrainNumber) : null,
+    selected_train: (selectedTrainNumber || mapSelectedTrainNumber) ? String(selectedTrainNumber || mapSelectedTrainNumber) : null,
     selected_station: selectedStationCode ? String(selectedStationCode) : null,
     service: activeTab === 'services' ? (servicesInitial?.tab || null) : null,
     search: pageSearchState,
@@ -112,7 +113,7 @@ function AppContent() {
           <Stations lang={lang} onSelectStation={(code) => setSelectedStationCode(code)} />
         )}
         {activeTab === 'map' && (
-          <NationalMap initialTrainNumber={mapInitialTrain} lang={lang} onSelectTrain={(num) => setSelectedTrainNumber(num)} />
+          <NationalMap initialTrainNumber={mapInitialTrain} lang={lang} onSelectTrain={setMapSelectedTrainNumber} />
         )}
         {activeTab === 'assistant' && (
           <JourneyAssistant
