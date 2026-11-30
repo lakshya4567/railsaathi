@@ -1,6 +1,30 @@
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Page-wide cursor spotlight: a fixed, non-interactive light follows the pointer.
+  if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.classList.add('has-cursor-spotlight');
+    let frame = 0;
+    let latestX = 0;
+    let latestY = 0;
+    document.addEventListener('pointermove', event => {
+      latestX = event.clientX;
+      latestY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        document.documentElement.style.setProperty('--spotlight-x', `${latestX}px`);
+        document.documentElement.style.setProperty('--spotlight-y', `${latestY}px`);
+        frame = 0;
+      });
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => {
+      document.documentElement.classList.remove('spotlight-active');
+    });
+    document.addEventListener('pointermove', () => {
+      document.documentElement.classList.add('spotlight-active');
+    }, { passive: true });
+  }
+
   // 1) Reveal content gently as it enters the viewport.
   const revealTargets = document.querySelectorAll(
     '.service-card, .content-section, .info-card, .trust-strip, .search-panel'
