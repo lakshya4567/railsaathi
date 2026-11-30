@@ -75,7 +75,7 @@ export default function Navbar({ activeTab, setActiveTab, onOpenServices = () =>
                   <button type="button" onClick={() => { setAccountMenuOpen(false); navigate('settings') }} className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-[var(--c-text-main)] hover:bg-[var(--c-slate-surface)]">Settings</button>
                   {account ? <button type="button" onClick={() => { signOut(); setAccountMenuOpen(false) }} className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-red-400 hover:bg-[var(--c-slate-surface)]">{t('nav.signOut')}</button> : <button type="button" onClick={() => { setAccountMenuOpen(false); promptSignIn() }} className="w-full rounded-lg px-3 py-2 text-left text-xs font-semibold text-amber-500 hover:bg-[var(--c-slate-surface)]">Sign in with Google</button>}
                 </div>
-              )}}
+              )}
             </div>
 
             <button onClick={() => setLang(lang === 'hi' ? 'en' : 'hi')} className="theme-toggle" aria-label={lang === 'hi' ? 'Switch to English' : 'हिंदी में बदलें'} title={lang === 'hi' ? 'English' : 'हिंदी'}>
