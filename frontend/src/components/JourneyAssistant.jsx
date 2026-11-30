@@ -42,7 +42,7 @@ function TypedText({ text, animate, onDone }) {
 }
 
 export default function JourneyAssistant({
-  lang = 'en', initialQuestion = null, onInitialQuestionUsed, onSelectTrain, onSelectStation, onViewMap, onOpenServices,
+  lang = 'en', initialQuestion = null, onInitialQuestionUsed, onSelectTrain, onSelectStation, onViewMap, onOpenServices, appContext = null,
 }) {
   const t = makeT(lang)
   const [saved] = useState(loadSaved) // read storage once
@@ -109,7 +109,7 @@ export default function JourneyAssistant({
     try {
       const data = await streamAssistantMessage(
         question, history, contextRef.current,
-        { language: lang, preferences: prefs.personalization_enabled ? { home_station: prefs.home_station } : {} },
+        { language: lang, preferences: prefs.personalization_enabled ? { home_station: prefs.home_station } : {}, appContext },
         (s) => setSteps((prev) => [...prev, s])
       )
       contextRef.current = data.context
