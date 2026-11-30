@@ -73,6 +73,18 @@ export default function Helplines({ lang = 'en' }) {
     return sorted
   }, [query, category, sortBy, direction, lang])
 
+  useEffect(() => {
+    const term = query.trim()
+    if (!term && category === 'all') return
+    window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+      kind: 'helplines', page: 'helplines',
+      query: term || categoryLabels[category] || category,
+      results: filtered.slice(0, 8).map((item) => ({
+        number: String(item.number), name: t(`helplines.${item.nameKey}`),
+      })),
+    } }))
+  }, [query, category, filtered, lang])
+
   return (
     <section className="helplines-page animate-fade-in">
       <header className="helplines-heading">
