@@ -39,6 +39,7 @@ class ChatRequest(BaseModel):
     context: dict | None = None
     language: str = Field("en", max_length=5)
     preferences: dict | None = None
+    app_context: dict | None = None
 
 
 class TicketRequest(BaseModel):
@@ -104,7 +105,7 @@ def _run_chat(body: ChatRequest, on_event=None) -> dict:
     return assistant_service.chat(
         body.message, [h.model_dump() for h in body.history], body.context, provider=provider,
         run_tool=assistant_service.cached_run_tool, language=body.language,
-        preferences=body.preferences, on_event=on_event)
+        preferences=body.preferences, app_context=body.app_context, on_event=on_event)
 
 
 @router.get("/status")
