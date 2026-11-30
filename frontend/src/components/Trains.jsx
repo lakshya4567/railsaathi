@@ -26,6 +26,15 @@ export default function Trains({ onSelectTrain, lang = 'en' }) {
       }
       setTrains(data.results)
       setTotal(data.total)
+      window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+        kind: 'trains', page: 'trains', query: query.trim(), total: data.total,
+        results: (data.results || []).slice(0, 8).map((item) => ({
+          trainNumber: String(item.trainNumber || ''), trainName: item.trainName || '',
+          source: item.source?.name || '', destination: item.destination?.name || '',
+          sourceCode: item.source?.code || '', destinationCode: item.destination?.code || '',
+          type: item.type || '', distanceKm: Number.isFinite(item.overallDistanceKm) ? item.overallDistanceKm : null,
+        })),
+      } }))
     } catch (err) {
       setError(t('trains.failed'))
     } finally {
