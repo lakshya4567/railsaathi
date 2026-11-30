@@ -108,3 +108,5 @@ export const MaximizeIcon = make(<><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-
 export const ArrowRightIcon = make(<><path d="M4 12h15" /><path d="m13 5 7 7-7 7" /></>);
 export const ExternalLinkIcon = make(<><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" /></>);
 export const ChevronRightIcon = make(<path d="m9 18 6-6-6-6" />);
+
+export const PhoneIcon = make(<><path d="M7 3.5h3l1.4 4-2 1.6a15 15 0 0 0 5.5 5.5l1.6-2 4 1.4v3c0 1.1-.9 2-2 2C10 19 5 14 5 7.5c0-2.2.9-4 2-4Z" /></>);
