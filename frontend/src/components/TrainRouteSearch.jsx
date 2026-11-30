@@ -128,6 +128,15 @@ export default function TrainRouteSearch({ lang = 'en' }) {
       const data = await searchTrainsBetweenStations(fromStation.code, toStation.code)
       setResults(data.results || [])
       setTotal(data.total || 0)
+      window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+        kind: 'route', page: 'trains',
+        query: `${fromStation.name} (${fromStation.code}) → ${toStation.name} (${toStation.code})`,
+        total: data.total || 0,
+        results: (data.results || []).slice(0, 5).map((train) => ({
+          trainNumber: String(train.trainNumber || ''), trainName: train.trainName || '',
+          source: train.source?.name || '', destination: train.destination?.name || '',
+        })),
+      } }))
     } catch (err) {
       setError(err.message || t('route.error'))
     } finally {
