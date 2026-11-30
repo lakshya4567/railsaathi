@@ -22,7 +22,7 @@ function navigationIntent(raw) {
 }
 
 export default function JourneyAIWidget({
-  activeTab, onNavigate, onOpenServices, onSelectTrain, onSelectStation, onViewMap, lang = 'en',
+  activeTab, onNavigate, onOpenServices, onSelectTrain, onSelectStation, onViewMap, lang = 'en', appContext = null,
 }) {
   const t = makeT(lang)
   const [open, setOpen] = useState(false)
@@ -183,7 +183,7 @@ export default function JourneyAIWidget({
         question,
         history,
         contextRef.current,
-        { language: lang },
+        { language: lang, appContext },
         (status) => {
           if (requestId.current === id) setSteps((current) => [...current, { text: status, state: 'done' }])
         }
