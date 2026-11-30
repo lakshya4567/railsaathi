@@ -19,6 +19,13 @@ import { makeT } from './utils/i18n'
 
 // Dark is the default appearance. A passenger's saved choice (via the theme button) still wins.
 const DEFAULT_THEME = 'dark'
+const SEARCH_HISTORY_KEY = 'railsaathi_search_history_v1'
+function loadSearchHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]')
+    return Array.isArray(saved) ? saved.slice(0, 30) : []
+  } catch { return [] }
+}
 function getInitialTheme() {
   try {
     const saved = localStorage.getItem('railsaathi_theme')
@@ -39,24 +46,71 @@ function AppContent() {
   const [assistantQuestion, setAssistantQuestion] = useState(null)
   const [servicesInitial, setServicesInitial] = useState(null)
   const [pageSearchState, setPageSearchState] = useState(null)
+  const [searchHistory, setSearchHistory] = useState(loadSearchHistory)
 
   // Page components publish small, non-sensitive search snapshots here. This state
   // survives page unmounts so Journey AI can understand what was just explored.
   useEffect(() => {
     const receivePageState = (event) => {
       const detail = event.detail
-      if (!detail || !['trains', 'stations', 'map', 'helplines'].includes(detail.kind)) return
+      if (!detail || !['trains', 'stations', 'map', 'helplines', 'route', 'train-detail', 'station-detail'].includes(detail.kind)) return
+      const safeQuery = typeof detail.query === 'string' ? detail.query.slice(0, 100) : ''
       setPageSearchState({
         kind: detail.kind,
         page: detail.page || detail.kind,
-        query: typeof detail.query === 'string' ? detail.query.slice(0, 100) : '',
+        query: safeQuery,
         total: Number.isFinite(detail.total) ? Math.max(0, Math.min(detail.total, 1000000)) : null,
         results: Array.isArray(detail.results) ? detail.results.slice(0, 8) : [],
+      })
+      // Keep a compact, non-sensitive app-wide history for Journey AI.
+      // PNRs, passenger details, account data and free-form form contents are never recorded.
+      if (!safeQuery && !['train-detail', 'station-detail'].includes(detail.kind)) return
+      const entry = {
+        kind: detail.kind,
+        page: typeof detail.page === 'string' ? detail.page.slice(0, 24) : detail.kind,
+        query: safeQuery,
+        total: Number.isFinite(detail.total) ? Math.max(0, Math.min(detail.total, 1000000)) : null,
+        results: Array.isArray(detail.results) ? detail.results.slice(0, 5).map((item) => ({
+          trainNumber: typeof item.trainNumber === 'string' ? item.trainNumber.slice(0, 8) : undefined,
+          trainName: typeof item.trainName === 'string' ? item.trainName.slice(0, 80) : undefined,
+          code: typeof item.code === 'string' ? item.code.slice(0, 10) : undefined,
+          name: typeof item.name === 'string' ? item.name.slice(0, 80) : undefined,
+          number: typeof item.number === 'string' ? item.number.slice(0, 16) : undefined,
+          source: typeof item.source === 'string' ? item.source.slice(0, 60) : undefined,
+          destination: typeof item.destination === 'string' ? item.destination.slice(0, 60) : undefined,
+        })).map((item) => Object.fromEntries(Object.entries(item).filter(([, value]) => value !== undefined))) : [],
+        at: new Date().toISOString(),
+      }
+      setSearchHistory((current) => {
+        const same = current[0] && current[0].kind === entry.kind && current[0].query === entry.query
+          && Date.now() - new Date(current[0].at).getTime() < 60000
+        const next = (same ? current.slice(1) : current).slice(0, 29)
+        const updated = [entry, ...next]
+        try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(updated)) } catch {}
+        return updated
       })
     }
     window.addEventListener('railsaathi:page-state', receivePageState)
     return () => window.removeEventListener('railsaathi:page-state', receivePageState)
   }, [])
+
+  useEffect(() => {
+    if (selectedTrainNumber) {
+      window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+        kind: 'train-detail', page: activeTab, query: String(selectedTrainNumber),
+        results: [{ trainNumber: String(selectedTrainNumber) }],
+      } }))
+    }
+  }, [selectedTrainNumber])
+
+  useEffect(() => {
+    if (selectedStationCode) {
+      window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+        kind: 'station-detail', page: activeTab, query: String(selectedStationCode),
+        results: [{ code: String(selectedStationCode) }],
+      } }))
+    }
+  }, [selectedStationCode])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -74,6 +128,7 @@ function AppContent() {
     selected_station: selectedStationCode ? String(selectedStationCode) : null,
     service: activeTab === 'services' ? (servicesInitial?.tab || null) : null,
     search: pageSearchState,
+    search_history: searchHistory.slice(0, 20),
   }
 
   // Send a typed question (e.g. from the Home search) to the Journey AI tab.
