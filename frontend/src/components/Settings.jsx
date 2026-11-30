@@ -3,10 +3,11 @@ import { useRailSaathiAccount } from '../context/AccountContext'
 import { searchStations, saveAccountPreferences } from '../services/api'
 import { DEFAULT_PREFS, loadPrefs, savePrefs } from '../utils/prefs'
 import { makeT } from '../utils/i18n'
+import { useRailSaathiTicket } from '../context/TicketContext'
 import { SunIcon, MoonIcon, GlobeIcon, SearchIcon, SpeakerIcon, MicIcon, InfoIcon, SettingsIcon } from './Icons'
 
 const SECTION_KEYS = [
-  ['account','settings.account','settings.accountDesc'],['appearance','settings.appearance','settings.appearanceDesc'],['preferences','settings.preferences','settings.preferencesDesc'],['notifications','settings.notifications','settings.notificationsDesc'],['journey-ai','settings.journeyAI','settings.journeyAIDesc'],['privacy','settings.privacy','settings.privacyDesc'],['about','settings.about','settings.aboutDesc'],
+  ['account','settings.account','settings.accountDesc'],['ticket','Saved ticket','Manage your saved journey details'],['appearance','settings.appearance','settings.appearanceDesc'],['preferences','settings.preferences','settings.preferencesDesc'],['notifications','settings.notifications','settings.notificationsDesc'],['journey-ai','settings.journeyAI','settings.journeyAIDesc'],['privacy','settings.privacy','settings.privacyDesc'],['about','settings.about','settings.aboutDesc'],
 ]
 
 function Toggle({ checked, onChange, label, description }) {
@@ -21,6 +22,7 @@ function Toggle({ checked, onChange, label, description }) {
 
 export default function Settings({ theme, setTheme, lang, setLang }) {
   const { account, googleCredential, accountError, promptSignIn, signOut } = useRailSaathiAccount()
+  const { ticket, openTicket, clearTicket } = useRailSaathiTicket()
   const t = makeT(lang)
   const [section, setSection] = useState('account')
   const [prefs, setPrefs] = useState(loadPrefs)
@@ -118,6 +120,27 @@ export default function Settings({ theme, setTheme, lang, setLang }) {
               )}
               {(accountError || syncError) && <p className="settings-error" role="alert">{accountError || syncError}</p>}
               <p className="settings-note">{t('settings.guestNote')}</p>
+            </div>
+          )}
+
+          {section === 'ticket' && (
+            <div className="settings-card settings-stack">
+              <div>
+                <strong>Passenger ticket details</strong>
+                <small className="settings-help">Save your current journey details on this device. Journey AI can use them when you ask for help.</small>
+              </div>
+              {ticket ? (
+                <div className="rounded-xl border border-[var(--c-slate-border)] bg-[var(--c-obsidian)] p-4 text-sm">
+                  <div className="mb-2 font-bold text-[var(--c-text-main)]">{ticket.train || 'Train not added'}</div>
+                  <div className="text-[var(--c-text-muted)]">{ticket.from_station} → {ticket.to_station}</div>
+                  <div className="mt-1 text-xs text-[var(--c-text-muted)]">{[ticket.journey_date, ticket.coach, ticket.seat].filter(Boolean).join(' · ') || 'No date or seat details added'}</div>
+                </div>
+              ) : <p className="settings-note">No ticket details saved on this device yet.</p>}
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className="settings-primary-button" onClick={openTicket}>{ticket ? 'Edit ticket details' : 'Add ticket'}</button>
+                {ticket && <button type="button" className="settings-danger-button" onClick={clearTicket}>Remove saved ticket</button>}
+              </div>
+              <p className="settings-note">Stored only in this browser's local storage. It is not synced to your Google account. When you message Journey AI, these saved fields are sent with that request so it can help with your journey. Do not save PNRs or passenger/payment information here.</p>
             </div>
           )}
 
