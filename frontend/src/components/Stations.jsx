@@ -25,6 +25,12 @@ export default function Stations({ onSelectStation, lang = 'en' }) {
       }
       setStations(data.results)
       setTotal(data.total)
+      window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
+        kind: 'stations', page: 'stations', query: q.trim(), total: data.total,
+        results: (data.results || []).slice(0, 8).map((item) => ({
+          code: String(item.code || ''), name: item.name || '', state: item.state || '', zone: item.zone || '',
+        })),
+      } }))
     } catch (err) {
       setError(t('stations.failed'))
     } finally {
