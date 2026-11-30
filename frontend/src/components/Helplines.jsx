@@ -5,6 +5,12 @@ import { PhoneIcon, SearchIcon, ExternalLinkIcon } from './Icons'
 const HELPLINES = [
   { id: 'rail-139', number: '139', nameKey: 'rail139Name', categoryKey: 'railway', descriptionKey: 'rail139Desc' },
   { id: 'rail-wa', number: '7982139139', nameKey: 'railWhatsAppName', categoryKey: 'railway', descriptionKey: 'railWhatsAppDesc', whatsapp: true },
+  { id: 'food-1323', number: '1323', nameKey: 'food1323Name', categoryKey: 'food', descriptionKey: 'food1323Desc' },
+  { id: 'food-wa', number: '8750001323', nameKey: 'foodWhatsAppName', categoryKey: 'food', descriptionKey: 'foodWhatsAppDesc', whatsapp: true },
+  { id: 'parcel-139', number: '139', nameKey: 'parcel139Name', categoryKey: 'parcel', descriptionKey: 'parcel139Desc' },
+  { id: 'rail-enquiry-139', number: '139', nameKey: 'railEnquiry139Name', categoryKey: 'railway', descriptionKey: 'railEnquiry139Desc' },
+  { id: 'post-18002666868', number: '18002666868', nameKey: 'indiaPostName', categoryKey: 'postal', descriptionKey: 'indiaPostDesc' },
+  { id: 'ippb-155299', number: '155299', nameKey: 'ippbName', categoryKey: 'postal', descriptionKey: 'ippbDesc' },
   { id: 'emergency-112', number: '112', nameKey: 'emergency112Name', categoryKey: 'emergency', descriptionKey: 'emergency112Desc', priority: true },
   { id: 'ambulance-102', number: '102', nameKey: 'ambulanceName', categoryKey: 'emergency', descriptionKey: 'ambulanceDesc' },
   { id: 'fire-101', number: '101', nameKey: 'fireName', categoryKey: 'emergency', descriptionKey: 'fireDesc' },
@@ -33,6 +39,9 @@ export default function Helplines({ lang = 'en' }) {
     children: t('helplines.categoryChildren'),
     public: t('helplines.categoryPublic'),
     tourism: t('helplines.categoryTourism'),
+    food: t('helplines.categoryFood'),
+    parcel: t('helplines.categoryParcel'),
+    postal: t('helplines.categoryPostal'),
   }
 
   const filtered = useMemo(() => {
