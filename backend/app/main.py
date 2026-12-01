@@ -42,7 +42,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origins_list,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT"],  # POST is needed by /api/assistant/chat
+    allow_methods=["GET", "POST", "PUT", "DELETE"],  # POST is needed by /api/assistant/chat
     allow_headers=["*"],
 )
 
