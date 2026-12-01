@@ -1,6 +1,9 @@
 """Google ID-token verification and per-user RailSaathi preferences."""
+from datetime import datetime, timezone
+from uuid import uuid4
+
 from fastapi import APIRouter, Header, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 
@@ -73,11 +76,6 @@ def save_preferences(payload: PreferencesPayload, authorization: str | None = He
 
 
 # ── Saved journeys ──────────────────────────────────────────────────────────
-from datetime import datetime, timezone
-from uuid import uuid4
-from pydantic import BaseModel, Field, ConfigDict
-
-
 class JourneyPayload(BaseModel):
     model_config = ConfigDict(extra="forbid")
     train_number: str = Field(min_length=1, max_length=12)
@@ -95,6 +93,9 @@ def _clean_journey(payload: JourneyPayload, journey_id: str | None = None):
         datetime.strptime(payload.journey_date, "%Y-%m-%d")
     except ValueError:
         raise HTTPException(status_code=422, detail="journey_date must use YYYY-MM-DD")
+    values = [payload.train_number.strip(), payload.from_station.strip(), payload.to_station.strip()]
+    if any(not value for value in values):
+        raise HTTPException(status_code=422, detail="Train number and both stations are required")
     now = datetime.now(timezone.utc).isoformat()
     return {
         "id": journey_id or str(uuid4()),
