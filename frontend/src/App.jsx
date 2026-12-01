@@ -15,9 +15,10 @@ import TrainDetailModal from './components/TrainDetailModal'
 import StationDetailModal from './components/StationDetailModal'
 import { TrainIcon } from './components/Icons'
 import { getInitialLang, saveLang } from './utils/i18n'
-import { AccountProvider } from './context/AccountContext'
+import { AccountProvider, useRailSaathiAccount } from './context/AccountContext'
 import { TicketProvider, useRailSaathiTicket } from './context/TicketContext'
 import { makeT } from './utils/i18n'
+import { getSavedJourneys } from './services/api'
 
 // Dark is the default appearance. A passenger's saved choice (via the theme button) still wins.
 const DEFAULT_THEME = 'dark'
@@ -45,6 +46,7 @@ function getInitialTheme() {
 
 function AppContent() {
   const { ticket } = useRailSaathiTicket()
+  const { googleCredential } = useRailSaathiAccount()
   const [activeTab, setActiveTab] = useState('home')
   const [theme, setTheme] = useState(getInitialTheme)
   const [selectedTrainNumber, setSelectedTrainNumber] = useState(null)
@@ -57,6 +59,17 @@ function AppContent() {
   const [pageSearchState, setPageSearchState] = useState(null)
   const [searchHistory, setSearchHistory] = useState(loadSearchHistory)
   const [savedJourneys, setSavedJourneys] = useState(loadSavedJourneys)
+
+  useEffect(() => {
+    if (!googleCredential) return undefined
+    let cancelled = false
+    getSavedJourneys(googleCredential)
+      .then((result) => {
+        if (!cancelled && Array.isArray(result.journeys)) setSavedJourneys(result.journeys.slice(0, 50))
+      })
+      .catch(() => { /* My Journeys shows account-sync errors when opened. */ })
+    return () => { cancelled = true }
+  }, [googleCredential])
 
   // Page components publish small, non-sensitive search snapshots here. This state
   // survives page unmounts so Journey AI can understand what was just explored.
