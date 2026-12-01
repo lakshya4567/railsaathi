@@ -9,6 +9,7 @@ import JourneyAIWidget from './components/JourneyAIWidget'
 import Services from './components/Services'
 import LiveTracking from './components/LiveTracking'
 import Settings from './components/Settings'
+import MyJourneys from './components/MyJourneys'
 import Helplines from './components/Helplines'
 import TrainDetailModal from './components/TrainDetailModal'
 import StationDetailModal from './components/StationDetailModal'
@@ -49,6 +50,7 @@ function AppContent() {
   const [servicesInitial, setServicesInitial] = useState(null)
   const [pageSearchState, setPageSearchState] = useState(null)
   const [searchHistory, setSearchHistory] = useState(loadSearchHistory)
+  const [savedJourneys, setSavedJourneys] = useState([])
 
   // Page components publish small, non-sensitive search snapshots here. This state
   // survives page unmounts so Journey AI can understand what was just explored.
@@ -97,6 +99,15 @@ function AppContent() {
   }, [])
 
   useEffect(() => {
+    const receiveJourneys = (event) => {
+      const items = Array.isArray(event.detail?.journeys) ? event.detail.journeys.slice(0, 50) : []
+      setSavedJourneys(items)
+    }
+    window.addEventListener('railsaathi:journeys-updated', receiveJourneys)
+    return () => window.removeEventListener('railsaathi:journeys-updated', receiveJourneys)
+  }, [])
+
+  useEffect(() => {
     if (selectedTrainNumber) {
       window.dispatchEvent(new CustomEvent('railsaathi:page-state', { detail: {
         kind: 'train-detail', page: activeTab, query: String(selectedTrainNumber),
@@ -141,6 +152,7 @@ function AppContent() {
     search: pageSearchState,
     search_history: searchHistory.slice(0, 20),
     saved_ticket: ticket,
+    saved_journeys: savedJourneys,
   }
 
   // Send a typed question (e.g. from the Home search) to the Journey AI tab.
@@ -181,6 +193,12 @@ function AppContent() {
         )}
         {activeTab === 'map' && (
           <NationalMap initialTrainNumber={mapInitialTrain} lang={lang} onSelectTrain={setMapSelectedTrainNumber} />
+        )}
+        {activeTab === 'journeys' && (
+          <MyJourneys
+            ticket={ticket}
+            onAskAI={(journey) => handleAskAI(`Help me with my saved journey: train ${journey.train_number} ${journey.train_name || ''}, from ${journey.from_station} to ${journey.to_station}, date ${journey.journey_date}. Use this journey as context.`)}
+          />
         )}
         {activeTab === 'assistant' && (
           <JourneyAssistant
