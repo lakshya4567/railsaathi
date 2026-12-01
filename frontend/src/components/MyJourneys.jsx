@@ -164,7 +164,7 @@ export default function MyJourneys({ onAskAI, ticket }) {
           : await createSavedJourney(googleCredential, payload)
         setJourneys((current) => values.id ? current.map((item) => item.id === values.id ? result.journey : item) : [result.journey, ...current])
       } else {
-        const item = { ...payload, id: values.id || (crypto.randomUUID ? crypto.randomUUID() : `journey-${Date.now()}`), created_at: values.created_at || new Date().toISOString(), updated_at: new Date().toISOString() }
+        const item = { ...payload, id: values.id || (window.crypto?.randomUUID ? window.crypto.randomUUID() : `journey-${Date.now()}`), created_at: values.created_at || new Date().toISOString(), updated_at: new Date().toISOString() }
         setJourneys((current) => values.id ? current.map((journey) => journey.id === values.id ? item : journey) : [item, ...current])
       }
       setForm(null)
