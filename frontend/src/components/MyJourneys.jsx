@@ -3,7 +3,7 @@ import { useRailSaathiAccount } from '../context/AccountContext'
 import {
   getSavedJourneys, createSavedJourney, updateSavedJourney, deleteSavedJourney,
 } from '../services/api'
-import { TrainIcon, PlusIcon, CalendarIcon, ClockIcon, CheckIcon, CloseIcon } from './Icons'
+import { TrainIcon, PlusIcon, CalendarIcon, CloseIcon } from './Icons'
 
 const STORAGE_KEY = 'railsaathi_my_journeys_v1'
 const EMPTY = {
@@ -129,6 +129,13 @@ export default function MyJourneys({ onAskAI, ticket }) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(journeys)) } catch {}
     }
   }, [journeys, googleCredential])
+
+  useEffect(() => {
+    const safeJourneys = journeys.map(({ id, train_number, train_name, from_station, to_station, journey_date, coach, seat, status_override }) => ({
+      id, train_number, train_name, from_station, to_station, journey_date, coach, seat, status: effectiveStatus({ journey_date, status_override }),
+    }))
+    window.dispatchEvent(new CustomEvent('railsaathi:journeys-updated', { detail: { journeys: safeJourneys } }))
+  }, [journeys])
 
   const counts = useMemo(() => journeys.reduce((acc, item) => {
     const status = effectiveStatus(item)
