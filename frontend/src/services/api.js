@@ -293,3 +293,42 @@ export async function saveAccountPreferences(idToken, preferences) {
   if (!res.ok) throw await readError(res)
   return res.json()
 }
+
+
+// ── My Journeys: Google-account-backed saved trips ─────────────────────────
+export async function getSavedJourneys(idToken) {
+  const res = await fetch(`${API_BASE}/account/me/journeys`, {
+    headers: { Authorization: `Bearer ${idToken}` },
+  })
+  if (!res.ok) throw await readError(res)
+  return res.json()
+}
+
+export async function createSavedJourney(idToken, journey) {
+  const res = await fetch(`${API_BASE}/account/me/journeys`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+    body: JSON.stringify(journey),
+  })
+  if (!res.ok) throw await readError(res)
+  return res.json()
+}
+
+export async function updateSavedJourney(idToken, journeyId, journey) {
+  const res = await fetch(`${API_BASE}/account/me/journeys/${encodeURIComponent(journeyId)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` },
+    body: JSON.stringify(journey),
+  })
+  if (!res.ok) throw await readError(res)
+  return res.json()
+}
+
+export async function deleteSavedJourney(idToken, journeyId) {
+  const res = await fetch(`${API_BASE}/account/me/journeys/${encodeURIComponent(journeyId)}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${idToken}` },
+  })
+  if (!res.ok) throw await readError(res)
+  return res.json()
+}
