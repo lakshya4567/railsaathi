@@ -8,6 +8,7 @@ const NAV = [
   { id: 'home', key: 'nav.home', icon: HomeIcon },
   { id: 'trains', key: 'nav.trains', icon: TrainIcon },
   { id: 'stations', key: 'nav.stations', icon: StationIcon },
+  { id: 'journeys', label: 'My Journeys', icon: TicketIcon },
   { id: 'map', key: 'nav.map', icon: MapIcon },
   { id: 'live-tracking', key: 'nav.liveTracking', icon: TrainIcon },
   { id: 'assistant', key: 'nav.assistant', icon: SparkIcon },
