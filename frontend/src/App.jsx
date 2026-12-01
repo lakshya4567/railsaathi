@@ -28,6 +28,12 @@ function loadSearchHistory() {
     return Array.isArray(saved) ? saved.slice(0, 30) : []
   } catch { return [] }
 }
+function loadSavedJourneys() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('railsaathi_my_journeys_v1') || '[]')
+    return Array.isArray(saved) ? saved.slice(0, 50) : []
+  } catch { return [] }
+}
 function getInitialTheme() {
   try {
     const saved = localStorage.getItem('railsaathi_theme')
@@ -50,7 +56,7 @@ function AppContent() {
   const [servicesInitial, setServicesInitial] = useState(null)
   const [pageSearchState, setPageSearchState] = useState(null)
   const [searchHistory, setSearchHistory] = useState(loadSearchHistory)
-  const [savedJourneys, setSavedJourneys] = useState([])
+  const [savedJourneys, setSavedJourneys] = useState(loadSavedJourneys)
 
   // Page components publish small, non-sensitive search snapshots here. This state
   // survives page unmounts so Journey AI can understand what was just explored.
