@@ -721,3 +721,9 @@ main .network-map-note svg {
     font-size: 10px;
   }
 }
+
+
+/* Nudge the All Features control 4px to the right. */
+.brand-area .all-features-trigger {
+  transform: translateX(4px);
+}
