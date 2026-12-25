@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { getAccountProfile } from '../services/api'
+import { getAccountProfile, exchangeAetherCode, beginAetherSignIn } from '../services/api'
 
 const AccountContext = createContext(null)
 const GOOGLE_CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim()
 const ACCOUNT_KEY = 'railsaathi_google_account_v1'
+const AETHER_TOKEN_KEY = 'railsaathi_aether_session_v1'
 
 function readCachedAccount() {
   try { return JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null') } catch { return null }
@@ -16,6 +17,57 @@ export function AccountProvider({ children }) {
   const [signInOpen, setSignInOpen] = useState(false)
   const [gisReady, setGisReady] = useState(false)
   const googleButtonRef = useRef(null)
+
+
+  useEffect(() => {
+    let cancelled = false
+    const params = new URLSearchParams(window.location.search)
+    const handoffCode = params.get('aether_code')
+    const aetherError = params.get('aether_error')
+    const cleanUrl = () => {
+      params.delete('aether_code')
+      params.delete('aether_error')
+      const query = params.toString()
+      window.history.replaceState({}, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash)
+    }
+
+    if (handoffCode) {
+      cleanUrl()
+      ;(async () => {
+        try {
+          const result = await exchangeAetherCode(handoffCode)
+          const profile = await getAccountProfile(result.token)
+          if (cancelled) return
+          setGoogleCredential(result.token)
+          setAccount(profile.user)
+          setAccountError('')
+          try {
+            localStorage.setItem(AETHER_TOKEN_KEY, result.token)
+            localStorage.setItem(ACCOUNT_KEY, JSON.stringify(profile.user))
+          } catch {}
+        } catch (error) {
+          if (!cancelled) setAccountError(error.message || 'Aether sign-in could not be completed.')
+        }
+      })()
+    } else if (aetherError) {
+      cleanUrl()
+      setAccountError('Aether sign-in could not be completed. Please try again.')
+    } else {
+      let savedToken = null
+      try { savedToken = localStorage.getItem(AETHER_TOKEN_KEY) } catch {}
+      if (savedToken) {
+        getAccountProfile(savedToken).then((profile) => {
+          if (cancelled) return
+          setGoogleCredential(savedToken)
+          setAccount(profile.user)
+        }).catch(() => {
+          try { localStorage.removeItem(AETHER_TOKEN_KEY) } catch {}
+          if (!cancelled) setGoogleCredential(null)
+        })
+      }
+    }
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID) return undefined
@@ -98,7 +150,7 @@ export function AccountProvider({ children }) {
     setAccount(null)
     setAccountError('')
     setSignInOpen(false)
-    try { localStorage.removeItem(ACCOUNT_KEY) } catch {}
+    try { localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(AETHER_TOKEN_KEY) } catch {}
   }
 
   const value = useMemo(() => ({ account, googleCredential, accountError, promptSignIn, signOut }), [account, googleCredential, accountError])
@@ -114,10 +166,11 @@ export function AccountProvider({ children }) {
           <section className="w-full max-w-sm rounded-2xl border border-[var(--c-slate-border)] bg-[var(--c-slate-dark)] p-6 text-center shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="railsaathi-signin-title">
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-lg font-bold text-amber-500">R</div>
             <h2 id="railsaathi-signin-title" className="text-lg font-bold text-[var(--c-text-main)]">Sign in to RailSaathi</h2>
-            <p className="mt-2 text-sm text-[var(--c-text-muted)]">Use your Google account to sync your preferences across devices.</p>
+            <p className="mt-2 text-sm text-[var(--c-text-muted)]">Choose an account provider to sync your preferences and saved journeys across devices.</p>
             <div className="mt-5 flex min-h-11 justify-center">
               {gisReady ? <div ref={googleButtonRef} /> : <p className="self-center text-xs text-[var(--c-text-muted)]">{GOOGLE_CLIENT_ID ? 'Loading Google sign-in…' : 'Google sign-in is not configured for this deployment.'}</p>}
             </div>
+            <div className="mt-3"><button type="button" onClick={() => { setAccountError(''); beginAetherSignIn() }} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-[var(--c-slate-border)] bg-[var(--c-slate-surface)] px-4 py-2 text-sm font-semibold text-[var(--c-text-main)] transition hover:border-amber-500/60 hover:bg-amber-500/10"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-black text-black">A</span>Sign in with Aether</button></div>
             {accountError && <p className="mt-3 text-xs text-red-400" role="alert">{accountError}</p>}
             <button type="button" onClick={() => setSignInOpen(false)} className="mt-5 rounded-lg px-4 py-2 text-sm font-semibold text-[var(--c-text-muted)] hover:bg-[var(--c-slate-surface)]">Continue as guest / Close</button>
           </section>
