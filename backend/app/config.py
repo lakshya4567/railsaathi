@@ -13,6 +13,13 @@ class Settings(BaseSettings):
 
     google_client_id: str = Field("", alias="GOOGLE_CLIENT_ID")
 
+    # Logto OIDC credentials stay on the backend only.
+    logto_endpoint: str = Field("https://gely64.logto.app", alias="LOGTO_ENDPOINT")
+    logto_app_id: str = Field("", alias="LOGTO_APP_ID")
+    logto_app_secret: str = Field("", alias="LOGTO_APP_SECRET")
+    auth_session_secret: str = Field("", alias="AUTH_SESSION_SECRET")
+
+
     # --- AI journey assistant (all optional: the rest of the API works without them) ---
     ai_provider: str = Field("gemini", alias="AI_PROVIDER")
     gemini_api_key: str = Field("", alias="GEMINI_API_KEY")
