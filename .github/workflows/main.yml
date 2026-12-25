@@ -39,7 +39,7 @@ jobs:
         env:
           VITE_API_URL: https://railsaathi-api.vercel.app
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
-        run: npm run build -- --base=/
+        run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
