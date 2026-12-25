@@ -52,6 +52,7 @@ export function AccountProvider({ children }) {
     } else if (aetherError) {
       cleanUrl()
       setAccountError('Aether sign-in could not be completed. Please try again.')
+      setSignInOpen(true)
     } else {
       let savedToken = null
       try { savedToken = localStorage.getItem(AETHER_TOKEN_KEY) } catch {}
@@ -79,6 +80,7 @@ export function AccountProvider({ children }) {
         const profile = await getAccountProfile(response.credential)
         if (cancelled) return
         setGoogleCredential(response.credential)
+        try { localStorage.removeItem(AETHER_TOKEN_KEY) } catch {}
         setAccount(profile.user)
         setSignInOpen(false)
         try { localStorage.setItem(ACCOUNT_KEY, JSON.stringify(profile.user)) } catch {}
