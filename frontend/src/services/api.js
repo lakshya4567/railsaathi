@@ -332,3 +332,19 @@ export async function deleteSavedJourney(idToken, journeyId) {
   if (!res.ok) throw await readError(res)
   return res.json()
 }
+
+
+// Aether account sign-in
+export function beginAetherSignIn() {
+  window.location.assign(`${API_BASE}/account/aether/login`)
+}
+
+export async function exchangeAetherCode(code) {
+  const res = await fetch(`${API_BASE}/account/aether/exchange`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }),
+  })
+  if (!res.ok) throw await readError(res)
+  return res.json()
+}
