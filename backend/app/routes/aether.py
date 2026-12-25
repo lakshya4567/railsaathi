@@ -2,6 +2,7 @@
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from secrets import token_urlsafe
+from base64 import urlsafe_b64encode
 from urllib.parse import urlencode
 
 import jwt
@@ -51,10 +52,13 @@ def aether_login():
 
     state = token_urlsafe(32)
     nonce = token_urlsafe(32)
+    code_verifier = token_urlsafe(64)
+    code_challenge = urlsafe_b64encode(sha256(code_verifier.encode()).digest()).rstrip(b"=").decode()
     now = datetime.now(timezone.utc)
     get_db()["auth_transactions"].insert_one({
         "_id": state,
         "nonce": nonce,
+        "code_verifier": code_verifier,
         "created_at": now,
         "expires_at": now + timedelta(minutes=10),
     })
@@ -66,6 +70,8 @@ def aether_login():
         "scope": "openid profile email",
         "state": state,
         "nonce": nonce,
+        "code_challenge": code_challenge,
+        "code_challenge_method": "S256",
     }
     return RedirectResponse(f"{metadata['authorization_endpoint']}?{urlencode(params)}", status_code=302)
 
@@ -92,6 +98,7 @@ def aether_callback(code: str | None = None, state: str | None = None, error: st
                 "grant_type": "authorization_code",
                 "code": code,
                 "redirect_uri": callback_uri,
+                "code_verifier": transaction["code_verifier"],
             },
             auth=(settings.logto_app_id, settings.logto_app_secret),
             timeout=15,
