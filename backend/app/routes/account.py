@@ -1,11 +1,12 @@
 """Google ID-token verification and per-user RailSaathi preferences."""
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from uuid import uuid4
 
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field, ConfigDict
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
+import jwt
 
 from ..config import settings
 from ..database import get_db
@@ -20,13 +21,33 @@ class PreferencesPayload(BaseModel):
 
 
 def verified_user(authorization: str | None):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Sign in to continue")
+    raw_token = authorization[7:].strip()
+
+    # RailSaathi-issued Aether session tokens are signed server-side.
+    if settings.auth_session_secret:
+        try:
+            app_claims = jwt.decode(
+                raw_token, settings.auth_session_secret, algorithms=["HS256"],
+                audience="railsaathi-api", issuer="railsaathi-api",
+            )
+            if app_claims.get("token_use") == "railsaathi_session" and app_claims.get("provider") == "aether" and app_claims.get("sub"):
+                return {
+                    "google_sub": f"aether:{app_claims['sub']}",
+                    "email": app_claims.get("email", ""),
+                    "name": app_claims.get("name", ""),
+                    "picture": app_claims.get("picture", ""),
+                    "provider": "aether",
+                }
+        except jwt.PyJWTError:
+            pass
+
     if not settings.google_client_id:
         raise HTTPException(status_code=503, detail="Google sign-in is not configured yet")
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Sign in with Google to continue")
     try:
         claims = id_token.verify_oauth2_token(
-            authorization[7:].strip(), google_requests.Request(), settings.google_client_id
+            raw_token, google_requests.Request(), settings.google_client_id
         )
     except Exception:
         raise HTTPException(status_code=401, detail="Google sign-in token is invalid or expired")
@@ -34,7 +55,7 @@ def verified_user(authorization: str | None):
         raise HTTPException(status_code=401, detail="A verified Google account is required")
     return {
         "google_sub": claims["sub"], "email": claims.get("email", ""),
-        "name": claims.get("name", ""), "picture": claims.get("picture", ""),
+        "name": claims.get("name", ""), "picture": claims.get("picture", ""), "provider": "google",
     }
 
 
@@ -43,7 +64,7 @@ def get_me(authorization: str | None = Header(default=None)):
     user = verified_user(authorization)
     profile = get_db()["user_profiles"].find_one({"google_sub": user["google_sub"]}, {"_id": 0}) or {}
     return {
-        "user": {key: user[key] for key in ("email", "name", "picture")},
+        "user": {key: user.get(key, "") for key in ("email", "name", "picture")} | {"provider": user.get("provider", "google")},
         "preferences": profile.get("preferences", {
             "home_station": None, "language": "en", "personalization_enabled": True
         }),
@@ -68,7 +89,7 @@ def save_preferences(payload: PreferencesPayload, authorization: str | None = He
         {"google_sub": user["google_sub"]},
         {"$set": {
             "google_sub": user["google_sub"], "email": user["email"],
-            "name": user["name"], "picture": user["picture"], "preferences": preferences,
+            "name": user["name"], "picture": user["picture"], "auth_provider": user.get("provider", "google"), "preferences": preferences,
         }},
         upsert=True,
     )
