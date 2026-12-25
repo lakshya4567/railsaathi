@@ -46,7 +46,7 @@ export function AccountProvider({ children }) {
             localStorage.setItem(ACCOUNT_KEY, JSON.stringify(profile.user))
           } catch {}
         } catch (error) {
-          if (!cancelled) setAccountError(error.message || 'Aether sign-in could not be completed.')
+          if (!cancelled) { setAccountError(error.message || 'Aether sign-in could not be completed.'); setSignInOpen(true) }
         }
       })()
     } else if (aetherError) {
